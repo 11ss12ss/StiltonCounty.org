@@ -177,6 +177,46 @@ Section 12. Resisting arrest
 Resisting a lawful arrest is illegal. Penalty: [600 SB fine] (see Article XIV, Section 4).
 Section 13. Bribery
 Offering or taking a bribe from a public official is illegal. Penalty: [20 to 40 minutes jail and a 10,000 to 20,000 SB fine] (see Article XV, Section 7).
+Section 14. Attempted murder
+Attempted murder, meaning trying to kill another person without succeeding, is illegal. Penalty: [20 mins jail and a 3,000 SB fine] (see Article XIV, Section 4).
+Section 15. Kidnapping
+Kidnapping, meaning taking or holding a person against their will, is illegal. Penalty: [20 mins jail and a 2,500 SB fine] (see Article XIV, Section 4).
+Section 16. Hostage-taking
+Hostage-taking, meaning holding a person against their will in order to demand money, safe escape, the release of a prisoner or anything else, is illegal. Penalty: [25 mins jail and a 4,000 SB fine] (see Article XIV, Section 4).
+Section 17. Burglary
+Burglary, meaning entering a home, business or other building without permission in order to commit a crime inside, is illegal. Penalty: [10 mins jail and a 1,250 SB fine] (see Article XIV, Section 4).
+Section 18. Arson
+Arson, meaning deliberately setting fire to a building, vehicle or other property, is illegal. Penalty: [15 mins jail and a 2,000 SB fine] (see Article XIV, Section 4).
+Section 19. Fraud
+Fraud, meaning deceiving a person in order to take their money or property, including scams and false sales, is illegal. Fraud against the bank is a federal offence instead (see Article XV, Section 3). Penalty: [10 mins jail and a 2,000 SB fine] (see Article XIV, Section 4).
+Section 20. Vandalism
+Vandalism, meaning deliberately damaging or defacing another person's property or public property, is illegal. Penalty: [750 SB fine] (see Article XIV, Section 2).
+Section 21. Driving under the influence
+Driving while impaired by alcohol or drugs is illegal. Penalty: [1,000 SB fine and possible arrest] (see Article XIV, Section 3).
+Section 22. Hit and run
+Leaving the scene of a crash that injured a person or damaged property without stopping to help or report it is illegal. Penalty: [1,000 SB fine and possible arrest] (see Article XIV, Section 3).
+Section 23. Street racing
+Racing other vehicles on public roads is illegal. Penalty: [1,000 SB fine] (see Article XIV, Section 1). The vehicle may be impounded.
+Section 24. Brandishing a weapon
+Drawing or showing a weapon in a threatening way is illegal, even with a weapons permit. Penalty: [900 SB fine] (see Article XIV, Section 4).
+Section 25. Unlawful discharge of a firearm
+Firing a gun in public without a lawful reason, such as self-defense under Article XVI, Section 7, is illegal. Penalty: [1,500 SB fine] (see Article XIV, Section 4).
+Section 26. Criminal threats
+Threatening to kill or seriously harm another person is illegal. Penalty: [750 SB fine] (see Article XIV, Section 4).
+Section 27. Possession of stolen property
+Knowingly keeping, buying or selling stolen property is illegal. Penalty: [750 SB fine] (see Article XIV, Section 4). The property is returned to its owner.
+Section 28. Possession of an illegal substance
+Possessing an illegal drug is illegal. Penalty: [500 SB fine] (see Article XIV, Section 4). The substance is seized.
+Section 29. Sale or distribution of an illegal substance
+Selling, supplying or producing an illegal drug is illegal. Penalty: [10 mins jail and a 2,500 SB fine] (see Article XIV, Section 4). The substance and any money from its sale are seized.
+Section 30. Animal cruelty
+Deliberately harming, neglecting or killing an animal without a lawful reason is illegal. Penalty: [500 SB fine] (see Article XIV, Section 2).
+Section 31. Accessory to a crime
+Knowingly helping a person plan or commit a crime, or helping them avoid arrest afterward, is illegal. Penalty: up to half the jail time and fine of the crime that was helped, as set by an authorized judge.
+Section 32. Conspiracy
+Agreeing with one or more people to commit a crime, and taking a real step toward carrying it out, is illegal even if the crime is never completed. Penalty: up to half the jail time and fine of the planned crime, as set by an authorized judge.
+Section 33. Defamation
+Defamation, meaning knowingly spreading a false statement of fact about a person that damages their reputation, is illegal. Opinions, jokes that no reasonable person would take as fact, true statements, and criticism of the government or public officials protected by Article II, Section 2 are not defamation. Defamation is decided by an authorized judge and is not ticketed by police. Penalty: [a 500 to 2,500 SB fine]. The judge may also order the offender to publicly take back the false statement.
 
 Article XIV  Police Violations and Fines
 Issued by the Stilton City Police Department (document reference SCRP-VF-001). This schedule lists the fines officers may issue. All fines are in SB. Where a penalty says "Warning or", the officer may give a warning instead of a fine.
@@ -205,6 +245,11 @@ Failure to Stop at a Stop Sign: 200 SB.
 Failure to Obey a Traffic Signal: 300 SB.
 Unnecessary Horn Use: 100 SB.
 Illegal Street Racing: 1,000 SB.
+Driving Without Headlights at Night: Warning or 150 SB.
+Excessive Window Tint: Warning or 100 SB, plus a repair order.
+Parking in a Fire Lane or Emergency Zone: 300 SB.
+Parking in a Disabled Space Without a Permit: 300 SB.
+Driving Off-Road on Public Property: Warning or 200 SB.
 Section 2. Public Order Offences
 These offences concern public behaviour, pedestrian safety and disturbances in public areas of Stilton City.
 Jaywalking: Warning or 120 SB.
@@ -219,6 +264,13 @@ Unlawful Assembly: 500 SB.
 Trespassing: 400 SB.
 Vandalism: 750 SB.
 Property Damage: 1,000 SB.
+Littering: Warning or 100 SB.
+Open Container of Alcohol in Public: Warning or 150 SB.
+Indecent Exposure: 400 SB.
+Animal Cruelty: 500 SB.
+Misuse of 911 or Emergency Lines (non-urgent or prank calls): Warning or 300 SB.
+Fare Evasion (riding a train without a valid ticket): Warning or 150 SB.
+Trespassing on Railway Tracks or Restricted Railway Areas: 400 SB.
 Section 3. Vehicle and Road Safety Offences
 Driving Without a Valid License: 500 SB.
 Driving While Suspended: 800 SB.
@@ -230,6 +282,8 @@ Driving Under the Influence: 1,000 SB.
 Abandoning a Vehicle on the Roadway: 300 SB.
 Unauthorized Vehicle Modification: 350 SB.
 Unlawful Use of Emergency Equipment: 500 SB.
+Operating an Unregistered Vehicle: 400 SB.
+Refusing a Sobriety Test: 750 SB.
 Any of the offences in this section can also lead to arrest, at the officer's discretion.
 Section 4. Criminal Offences
 The following offences are more serious and may result in arrest, criminal charges and additional penalties.
@@ -250,6 +304,15 @@ Armed Robbery: 2,500 SB.
 Kidnapping: 2,500 SB.
 Attempted Murder: 3,000 SB.
 Murder: 5,000 SB.
+Burglary: 1,250 SB.
+Arson: 2,000 SB.
+Fraud: 2,000 SB.
+Hostage-Taking: 4,000 SB.
+Possession of an Illegal Substance: 500 SB.
+Sale or Distribution of an Illegal Substance: 2,500 SB.
+Carrying a Weapon in a Restricted Area: 1,000 SB.
+Failure to Present a Weapons Permit: 300 SB.
+Operating a Business Without a License: 1,000 SB.
 Section 5. Fine and Enforcement Guidelines
 Issuing citations: Officers must make sure the correct offence is selected and the matching fine is applied. Fines are issued as tickets on stiltoncounty.org; officers should consider the severity of the violation when choosing the ticket.
 Warnings: Officers may give verbal or written warnings for minor violations, at their discretion.
@@ -311,6 +374,211 @@ Section 15. Applying Federal Offences
 Federal offences apply only to conduct that happens after this Article is published, as required by Article VIII, Section 1.
 A person may be charged with a federal offence and a city offence for the same incident only where they are separate acts, as required by Article VIII, Section 5.
 Police may issue the fine as a ticket on stiltoncounty.org. Jail time is set by an authorized judge.
+
+Article XVI  Weapons and Permits
+Section 1. Permit Required
+No civilian may carry a weapon in public without a valid weapons permit, as stated in Article XIII, Section 10.
+Section 2. Issuing Permits
+Weapons permits are issued by the Stilton City Police Department or another department authorized by city law. The issuing department may set an application process, a fee and a test.
+Section 3. Eligibility
+A person may be refused a permit if they have recently been convicted of a violent crime, a weapons offence or a federal offence, within the period set by the issuing department.
+Section 4. Restricted Areas
+Civilians may not carry weapons inside a courthouse, police station, hospital, fire station or government building, even with a permit. On-duty officers and authorized security are exempt.
+Penalty: 1,000 SB fine. The weapon may be seized.
+Section 5. Presenting a Permit
+A person carrying a weapon must show their permit when a police officer lawfully asks for it.
+Penalty for failing to do so: 300 SB fine. If the person has no permit, Article XIII, Section 10 applies instead.
+Section 6. Revoking a Permit
+A weapons permit may be suspended or revoked if its holder is convicted of a violent crime, a weapons offence or a federal offence, or uses a weapon carelessly or dangerously.
+Section 7. Self-Defense
+A person who uses reasonable force to protect themselves or another person from immediate harm is not guilty of assault, attempted murder or murder for that act. The force used must be proportionate to the threat. Whether force was reasonable is decided by an authorized judge.
+Section 8. Prohibited Weapons
+Civilians may not own or carry explosives, automatic weapons or any other weapon the city has prohibited, with or without a permit.
+Penalty: 15 to 30 minutes jail and a 5,000 to 10,000 SB fine. The weapon is seized.
+
+Article XVII  Arrest, Detention and Rights of the Accused
+Section 1. Grounds for Arrest
+An officer may arrest a person who is seen committing a crime, who is named in a valid warrant, or whom the officer has reasonable grounds to believe has committed a crime.
+Section 2. Reason for Arrest
+A person who is arrested must be told the reason for their arrest as soon as it is safe to do so.
+Section 3. Right to Remain Silent
+A person who is arrested has the right to remain silent. Refusing to answer questions is not, on its own, evidence of guilt.
+Section 4. Right to a Lawyer
+A person who is arrested may ask for a lawyer. Where a lawyer is available, questioning should wait until the lawyer arrives or a reasonable time has passed.
+Section 5. Time Limit on Detention
+A person may not be held for more than 20 minutes without being charged with an offence or released, unless an authorized judge approves a longer hold.
+Section 6. Searches
+An officer may search a person, vehicle or property only with the owner's consent, with a warrant, during a lawful arrest, or when the officer has reasonable grounds to believe evidence of a crime or a dangerous weapon is present.
+Section 7. Warrants
+Arrest and search warrants are issued by an authorized judge when an officer presents enough evidence to justify them. A warrant must state who or what it covers.
+Section 8. Treatment of Detainees
+Detainees must be treated safely and with respect. They must be given medical care if they are injured and must not be threatened, abused or humiliated.
+Section 9. Seized Property
+Property seized during an arrest or search must be recorded. Property that is not evidence, contraband or subject to forfeiture must be returned when it is no longer needed.
+
+Article XVIII  Business and Licensing
+Section 1. Business License Required
+Any person or group operating a business that sells goods or services to the public must hold a valid business license.
+Penalty for operating without one: 1,000 SB fine. The business may be ordered to close until licensed.
+Section 2. Issuing Licenses
+Business licenses are issued by the executive authority or a department it designates. The issuing department may set an application process and a fee.
+Section 3. Honest Dealing
+Licensed businesses must charge the prices they advertise and must not deceive customers. Scams and false sales are fraud under Article XIII, Section 19.
+Section 4. Illegal Businesses
+No license may be issued to a business whose main activity is illegal. Using a licensed business to hide criminal money is money laundering under Article XV, Section 4.
+Section 5. Suspension and Revocation
+A business license may be suspended or revoked if the business or its owner is convicted of fraud, money laundering, organized crime, or repeated violations of city law.
+
+Article XIX  Courts and Court Procedure
+Section 1. Contempt of Court
+Disrupting a court hearing, disobeying a judge's lawful order, or showing serious disrespect to the court is contempt of court.
+Penalty: a 300 to 1,500 SB fine, or 5 to 10 minutes jail, as set by the judge.
+Section 2. Failure to Appear
+A person who is properly summoned to court and does not attend without a good reason may be fined 500 SB, and the judge may issue a warrant for their arrest. The hearing may continue without them.
+Section 3. Unpaid Fines
+Fines must be paid within the time set by the court or the issuing department. A person who does not pay may receive an additional 250 SB fine, and the court may issue a warrant for their arrest.
+Section 4. Plea Agreements
+A prosecutor and the accused may agree to a reduced charge or sentence in exchange for a guilty plea. The agreement only takes effect once an authorized judge approves it.
+Section 5. Representation
+Every person appearing before the court may represent themselves or be represented by a lawyer.
+Section 6. Applying These Articles
+Articles XVI to XX, and Sections 14 to 33 of Article XIII, apply only to conduct that happens after they are published, as required by Article VIII, Section 1.
+
+Article XX  Railway Rules and Regulations
+Issued by the Stilton Railway Administration, Railway Operations & Passenger Services Division. These regulations are part of the Stilton City Laws and remain subject to this Constitution.
+
+Chapter I  General Provisions
+Section 1. General Rules
+1. All persons using or operating the railway system shall comply with these regulations.
+2. Railway operations shall be conducted in accordance with the principles of safety, punctuality, professionalism, and proper conduct.
+3. All railway personnel shall follow instructions issued by authorized railway officials.
+4. These regulations apply to railway staff, train operators, passengers, and all other persons interacting with the railway system.
+Section 2. Railway Authority
+1. The Railway Administration is responsible for the management and organization of railway operations.
+2. Authorized railway officials may issue instructions concerning railway operations.
+3. Railway operations may be suspended whenever necessary for safety or administrative reasons.
+4. Unauthorized persons shall not impersonate railway personnel or exercise railway authority.
+
+Chapter II  Railway Personnel
+Section 3. General Responsibilities
+1. Railway employees shall perform their duties responsibly and professionally.
+2. Employees shall maintain proper conduct while on duty.
+3. Abuse of railway authority or misuse of railway equipment is prohibited.
+4. Railway personnel shall cooperate to ensure the proper functioning of railway services.
+Section 4. Train Drivers
+1. Train drivers shall operate only vehicles for which they are authorized.
+2. Drivers shall obey railway signals, speed restrictions, and operational instructions.
+3. Drivers shall ensure that their train is ready for service before departure.
+4. Departures shall only take place when properly authorized.
+5. Technical failures, incidents, and irregularities must be reported.
+6. Drivers shall not continue operations if conditions make the journey unsafe.
+Section 5. Conductors and Train Crew
+1. Train crew shall ensure proper passenger service.
+2. Conductors shall assist passengers and inspect tickets where applicable.
+3. Train crew shall cooperate with drivers and other railway personnel.
+4. Unauthorized persons shall not enter restricted railway compartments or facilities.
+Section 6. Dispatchers
+1. Dispatchers are responsible for coordinating railway traffic within their assigned areas.
+2. Dispatch instructions shall be communicated clearly and professionally.
+3. Railway personnel shall follow instructions issued by the responsible dispatcher.
+4. Dispatchers shall coordinate delays, disruptions, and traffic restrictions.
+5. Conflicting or unauthorized movement instructions shall not be issued.
+
+Chapter III  Train Operations
+Section 7. Railway Movements
+1. Trains shall operate only on authorized routes.
+2. Railway signals and speed restrictions shall be observed at all times.
+3. Trains shall not move without the required authorization.
+4. Reckless operation and deliberate interference with railway traffic are prohibited.
+5. Train drivers shall adapt their operation to prevailing conditions.
+Section 8. Timetables and Passenger Services
+1. Passenger services shall follow published timetables where applicable.
+2. Railway personnel shall make reasonable efforts to maintain punctuality.
+3. Delays, cancellations, and changes shall be communicated whenever possible.
+4. Unnecessary or deliberate delays are prohibited.
+5. Passengers shall be treated fairly and respectfully.
+Section 9. Shunting and Yard Operations
+1. Shunting operations may only be performed by authorized personnel.
+2. Railway yard movements shall be conducted responsibly.
+3. Unauthorized movements within depots, yards, and sidings are prohibited.
+4. Railway vehicles shall not be left in a manner that unnecessarily obstructs operations.
+
+Chapter IV  Passenger Regulations
+Section 10. Passenger Conduct
+1. Passengers shall comply with instructions issued by railway personnel.
+2. Passengers shall behave respectfully and orderly.
+3. Interference with railway employees performing their duties is prohibited.
+4. Damage to railway vehicles, stations, or railway property is prohibited.
+5. Entering restricted railway areas without authorization is prohibited.
+6. Disruptive behavior may result in removal from railway services.
+Section 11. Boarding and Alighting
+1. Passengers shall board and leave trains only at designated locations.
+2. Boarding or alighting from moving trains is prohibited.
+3. Passengers shall board and leave trains in an orderly manner.
+4. Instructions regarding platforms, boarding, and departures shall be followed.
+Section 12. Tickets and Travel
+1. Passengers shall possess a valid ticket or other required travel authorization.
+2. Tickets must be valid for the relevant service and route.
+3. Railway personnel may request tickets for inspection.
+4. Passengers travelling without valid authorization may be subject to penalties, including the Fare Evasion fine in Article XIV, Section 2.
+
+Chapter V  Railway Infrastructure
+Section 13. Railway Property
+1. Railway infrastructure remains under the authority of the Railway Administration or its designated operator.
+2. Unauthorized modification, removal, or destruction of railway infrastructure is prohibited.
+3. Tracks, platforms, signals, switches, stations, and depots shall be used only for their intended purposes.
+4. Unauthorized construction or modification of railway infrastructure is prohibited.
+Section 14. Restricted Areas
+1. Railway yards, depots, control facilities, and other designated railway areas may be restricted.
+2. Access to restricted areas shall be limited to authorized personnel.
+3. Unauthorized entry into restricted railway facilities is prohibited.
+4. Railway personnel may order unauthorized individuals to leave restricted areas.
+
+Chapter VI  Incidents and Disruptions
+Section 15. Railway Incidents
+1. Collisions, derailments, technical failures, and significant disruptions shall be reported.
+2. Railway personnel shall cooperate with incident investigations.
+3. Railway operations may be suspended until the situation has been resolved.
+4. Concealing or deliberately misrepresenting railway incidents is prohibited.
+Section 16. Disruptions
+1. Appropriate action shall be taken to restore normal railway operations.
+2. Dispatchers may restrict or suspend movements when necessary.
+3. Railway personnel shall cooperate during disruption management.
+4. Deliberately obstructing railway services or recovery operations is prohibited.
+
+Chapter VII  Disciplinary Provisions
+Section 17. Violations
+Violations include:
+- Unauthorized train operation.
+- Ignoring railway instructions.
+- Reckless train operation.
+- Unauthorized access to restricted facilities.
+- Interfering with railway personnel.
+- Damaging railway infrastructure or rolling stock.
+- Impersonating railway personnel.
+- Abuse of railway authority.
+- Deliberately obstructing railway operations.
+Section 18. Penalties
+Depending on the seriousness of the violation, the following penalties may be imposed:
+- Formal warning.
+- Written reprimand.
+- Temporary suspension from railway duties.
+- Revocation of railway operating privileges.
+- Removal from the railway session.
+- Referral to server administration.
+Repeated or serious violations may result in more severe disciplinary action.
+Section 19. Relationship to Criminal Law
+The disciplinary penalties in Section 18 are separate from criminal penalties. Conduct on the railway that is also a crime may be charged under the Criminal Code and fine schedule as well, including trespassing (Article XIII, Section 11), vandalism (Article XIII, Section 20), and impersonating railway personnel where it amounts to impersonating a public official (Article XV, Section 6). Deliberately damaging railway infrastructure in a way that endangers trains or passengers may be charged as reckless endangerment or a more serious offence.
+
+Chapter VIII  Final Provisions
+Section 20. Interpretation
+1. The Railway Administration is responsible for interpreting these regulations, subject to Article XI, Section 1 of this Constitution.
+2. Matters not covered by these regulations shall be decided by the Railway Administration.
+3. The regulations may be amended, expanded, or replaced by the Railway Administration, provided the changes do not conflict with this Constitution or the other Stilton City Laws.
+Section 21. Entry into Force
+1. These regulations enter into force upon publication.
+2. All railway personnel and users are required to familiarize themselves with these regulations.
+3. Participation in railway operations requires compliance with these rules.
 
 End of the Constitution of Stilton City
 All city laws, departments, and public officials are subordinate to this Constitution. No person is above the law.
