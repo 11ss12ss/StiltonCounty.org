@@ -91,13 +91,21 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 <span class="tag">EXPERIMENTAL</span>
 <h2>Stilton Launcher and the new MDT</h2>
 <p>A new app that installs, updates and removes the mods for you, and a full police and fire terminal (MDT) that replaces the old CAD. It is new and still being tested, so you may hit bugs or crashes.</p>
-<a class="btn x" href="downloads/experimental/StiltonLauncher.exe" download>Download the experimental version</a>
-<p class="meta">About 9&nbsp;MB &middot; Windows 10 and 11 &middot; or <a href="session.html">try it for one session only</a></p>
+<a class="btn x" href="downloads/experimental/StiltonLauncher.exe" download>Download the launcher (exe)</a>
+<a class="btn x" href="downloads/experimental/StiltonMods-zip.zip" download>Download the zip</a>
+<p class="meta">Pick one. The zip has the newest test version (2026.12.23.2), the launcher has 2026.12.22.3. Each about 9&nbsp;MB &middot; Windows 10 and 11 &middot; or <a href="session.html">try it for one session only</a></p>
+<p><strong>Launcher:</strong> installs, updates and removes the mods for you.<br><strong>Zip:</strong> no program to run, you copy the files in yourself:</p>
+<ol>
+<li>Close Brick Rigs and extract the whole zip (right-click it &rarr; Extract All).</li>
+<li>In Steam, right-click Brick Rigs &rarr; Manage &rarr; Browse local files, then open <code>BrickRigs</code> &rarr; <code>Binaries</code> &rarr; <code>Win64</code>.</li>
+<li>Copy <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the zip into it. Choose Replace if Windows asks.</li>
+<li>Start the game and press <strong>F4</strong> in a match. To remove the mods, delete those two again.</li>
+</ol>
 <ul>
 <li>Press <strong>F4</strong> in game for dispatch, units, BOLOs, warrants, 911 and your bank in one window.</li>
 <li>Already have the mod pack? Choose <strong>Update and add the launcher</strong>. Your login and bank link are kept.</li>
-<li>Windows may say &ldquo;Windows protected your PC&rdquo;, because the app is not code-signed. Only continue if you got it from stiltoncounty.org: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-<li><strong>Going back:</strong> open the launcher, choose Settings, then Uninstall. After that, install the normal mod pack above.</li>
+<li>Launcher only: Windows may say &ldquo;Windows protected your PC&rdquo;, because the app is not code-signed. Only continue if you got it from stiltoncounty.org: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li><strong>Going back:</strong> open the launcher, choose Settings, then Uninstall. With the zip, delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder. After that, install the normal mod pack above.</li>
 </ul>
 </section>
 </main>
