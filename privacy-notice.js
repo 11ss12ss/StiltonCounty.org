@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  const SITE = "Stilton County";
+  const SITE = "Stilton City";
   const CONSENT_KEY = "ros_privacy_ok_v2";   // changed so everyone sees the updated notice once
   const LOGGED_KEY = "ros_ip_logged_day";
   const SECURITY_KEY = "ros_security_update_2026_11";   // change to show a new security bar
