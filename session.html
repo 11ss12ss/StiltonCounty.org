@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-session MDT | Stilton City</title>
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="description" content="Use the Stilton MDT in Brick Rigs for one session. It removes itself afterwards.">
+<style>
+:root{--bg:#081326;--panel:#0f2347;--bd:#24407a;--tx:#eef3fb;--mu:#9db0d0;--red:#e11d2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(90deg,#0a1a38,#122a58);border-bottom:3px solid var(--red)}
+.top{max-width:860px;margin:0 auto;padding:16px 20px}
+h1{margin:0;font-size:1.4rem;letter-spacing:.04em;text-transform:uppercase}
+.top small{color:var(--mu);letter-spacing:.18em;font-size:.7rem;text-transform:uppercase}
+main{max-width:860px;margin:24px auto;padding:0 16px}
+a{color:#f5c15c}
+.back{display:inline-block;margin-bottom:16px;font-size:.9rem}
+.panel{background:#0a1222;border:1px solid #1c2a4a;border-radius:10px;padding:1.4em 1.6em;margin-bottom:1.2em}
+h2{margin:0 0 .3em;font-size:1.25rem}
+h3{margin:1.3em 0 .4em;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+p{margin:.5em 0}
+ol,ul{margin:.4em 0;padding-left:1.3em}
+li{margin:.3em 0}
+.btn{display:inline-block;margin:.9em 0 .2em;background:var(--red);color:#fff;text-decoration:none;border-radius:8px;padding:11px 20px;font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,a:focus-visible{outline:2px solid #f5c15c;outline-offset:3px}
+.meta{color:var(--mu);font-size:.85rem}
+code{background:#132b57;border-radius:4px;padding:.1em .35em;font-size:.9em}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px}
+</style></head><body>
+<header><div class="top"><h1>One-session MDT</h1><small>Stilton City</small></div></header>
+<main>
+<a class="back" href="/">&larr; Back to the site</a>
+<section class="panel">
+<p class="meta"><strong style="color:#f5c15c">EXPERIMENTAL VERSION</strong> &middot; new and still being tested, so you may hit bugs or crashes.</p>
+<h2>Try the MDT for one session</h2>
+<p>The server you are on uses the Stilton MDT: 911, dispatch and the bank on your screen. It is optional. You can play without it.</p>
+<ol>
+<li>Close Brick Rigs, then download the launcher and open it.</li>
+<li>Choose <strong>Use for one session</strong>, read what it does, and agree if you want it.</li>
+<li>Play. Press <strong>F4</strong> in game to open the MDT.</li>
+<li>Close Brick Rigs when you are done. The MDT is removed.</li>
+</ol>
+<a class="btn" href="downloads/experimental/StiltonLauncher.exe" download>Download the launcher</a>
+<p class="meta">About 9&nbsp;MB &middot; Windows 10 and 11 &middot; already have it? <a href="stilton://session">Open the launcher</a></p>
+
+<h3>What it changes on your PC</h3>
+<ul>
+<li>It adds a script loader (UE4SS) and the MDT to your Brick Rigs folder, and nothing else.</li>
+<li>While you play, a small helper connects to stiltoncounty.org for calls and your bank.</li>
+<li>When you close the game, those files and any login you made in the MDT are deleted. If your PC shuts down first, that happens the next time you sign in to Windows.</li>
+<li>The host cannot install or start anything on your PC. It only happens if you agree.</li>
+</ul>
+<p>It only works on a game without other mods, so that it can remove every trace.</p>
+<h3>If Windows shows a warning</h3>
+<p>Windows shows &ldquo;Windows protected your PC&rdquo; for programs it has not seen often, and this one is not code-signed yet. Only continue if you downloaded it from stiltoncounty.org. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+</section>
+</main>
+<footer>Stilton City. Not affiliated with the makers of Brick Rigs.</footer>
+</body></html>

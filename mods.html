@@ -29,6 +29,9 @@ li{margin:.3em 0}
 .meta{color:var(--mu);font-size:.85rem}
 code{background:#132b57;border-radius:4px;padding:.1em .35em;font-size:.9em}
 footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px}
+.exp{border-color:#7a5a1c}
+.tag{display:inline-block;background:#3a2b0c;color:#f5c15c;border:1px solid #7a5a1c;border-radius:6px;padding:.15em .6em;font-size:.72rem;font-weight:700;letter-spacing:.12em;margin-bottom:.7em}
+.btn.x{background:#f5c15c;color:#1b1303}
 </style></head><body>
 <header><div class="top"><h1>Brick Rigs Mods</h1><small>Republic of Stilton (ROS)</small></div></header>
 <main>
@@ -36,8 +39,11 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 
 <section class="panel">
 <h2>Stilton Mod Pack</h2>
+<p>The normal version. Pick this one if you are not sure.</p>
 <p>All four of our Brick Rigs mods in one download, with one installer.</p>
 <a class="btn" href="downloads/StiltonModPack.zip" download>Download the mod pack</a>
+<a class="btn x" href="#experimental">Experimental version</a>
+<p class="meta"><strong>Red:</strong> the normal version, tested and stable. <strong>Yellow:</strong> the new launcher and MDT, still being tested.</p>
 <p class="meta">Zip file, about 9&nbsp;MB &middot; Windows &middot; made for Brick Rigs 1.11.8</p>
 
 <h3>What is in it</h3>
@@ -45,11 +51,11 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 <li><strong>Solid Debris</strong> &ndash; bricks that break off a build are solid in multiplayer, like in singleplayer.</li>
 <li><strong>Realistic Fire</strong> &ndash; fire burns longer, climbs, follows materials (wood burns, metal does not), weakens buildings until burned parts give way, and throws tall smoke. Includes a long-reach fire hose mode for the extinguisher.</li>
 <li><strong>Medical</strong> &ndash; injuries heal far more slowly, and a badly hurt character blacks out until they recover or someone helps them.</li>
-<li><strong>Stilton CAD</strong> &ndash; the Stilton County CAD on screen: calls, units, your status and panic alerts. <strong>SCPD and SCFD members only:</strong> click Log in once to sign in with Discord, and the CAD appears if your roles allow it.</li>
+<li><strong>Stilton CAD</strong> &ndash; the Stilton City CAD on screen: calls, units, your status and panic alerts. <strong>SCPD and SCFD members only:</strong> click Log in once to sign in with Discord, and the CAD appears if your roles allow it.</li>
 </ul>
 
 <h3>Bank</h3>
-<p>Your Stilton County bank works in game too: see your balance, pay other players, and charge customers if you run a shop (they accept or decline on their screen). To link it, open <strong>Bank</strong> on this site and press <strong>Link Brick Rigs</strong> while the game is running on the same PC.</p>
+<p>Your Stilton City bank works in game too: see your balance, pay other players, and charge customers if you run a shop (they accept or decline on their screen). To link it, open <strong>Bank</strong> on this site and press <strong>Link Brick Rigs</strong> while the game is running on the same PC.</p>
 
 <h3>Updates</h3>
 <p>You only download the pack once. To get the newest version, start Brick Rigs, then press this button:</p>
@@ -79,6 +85,19 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 <li>A game update can break them. If Brick Rigs will not start after an update, uninstall the pack.</li>
 <li>Stilton CAD runs a small hidden helper while the game is open so it can reach the CAD. It closes itself when the game closes.</li>
 <li>Bigger flames and smoke columns are only drawn on the host&rsquo;s screen.</li>
+</ul>
+</section>
+<section class="panel exp" id="experimental">
+<span class="tag">EXPERIMENTAL</span>
+<h2>Stilton Launcher and the new MDT</h2>
+<p>A new app that installs, updates and removes the mods for you, and a full police and fire terminal (MDT) that replaces the old CAD. It is new and still being tested, so you may hit bugs or crashes.</p>
+<a class="btn x" href="downloads/experimental/StiltonLauncher.exe" download>Download the experimental version</a>
+<p class="meta">About 9&nbsp;MB &middot; Windows 10 and 11 &middot; or <a href="session.html">try it for one session only</a></p>
+<ul>
+<li>Press <strong>F4</strong> in game for dispatch, units, BOLOs, warrants, 911 and your bank in one window.</li>
+<li>Already have the mod pack? Choose <strong>Update and add the launcher</strong>. Your login and bank link are kept.</li>
+<li>Windows may say &ldquo;Windows protected your PC&rdquo;, because the app is not code-signed. Only continue if you got it from stiltoncounty.org: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li><strong>Going back:</strong> open the launcher, choose Settings, then Uninstall. After that, install the normal mod pack above.</li>
 </ul>
 </section>
 </main>
