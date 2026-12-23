@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Moderation Log | Stilton City</title>
+<link rel="shortcut icon" href="/favicon.ico">
+<style>
+:root{--bg:#081326;--panel:#0a1222;--bd:#1c2a4a;--bd2:#24407a;--tx:#eef3fb;--mu:#9db0d0;--red:#e11d2e;--gold:#f5c15c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(90deg,#0a1a38,#122a58);border-bottom:3px solid var(--red)}
+.top{max-width:1000px;margin:0 auto;padding:16px 20px}
+h1{margin:0;font-size:1.4rem;letter-spacing:.04em;text-transform:uppercase}
+.top small{color:var(--mu);letter-spacing:.18em;font-size:.7rem;text-transform:uppercase}
+main{max-width:1000px;margin:24px auto;padding:0 16px}
+a{color:var(--gold)}
+.back{display:inline-block;margin-bottom:16px;font-size:.9rem}
+.panel{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:1.3em 1.5em;margin-bottom:1.2em}
+h2{margin:0 0 .3em;font-size:1.2rem}
+p{margin:.5em 0}.mu{color:var(--mu);font-size:.9rem}
+label{display:block;margin:.8em 0 .25em;font-size:.85rem;color:var(--mu)}
+input{width:100%;max-width:360px;background:#0f2347;color:var(--tx);border:1px solid var(--bd2);border-radius:8px;padding:10px 12px;font:inherit}
+button{background:#132b57;color:var(--tx);border:1px solid var(--bd2);border-radius:8px;padding:9px 16px;font:600 .9rem system-ui,sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.2)}button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--red);border-color:var(--red)}button.sm{padding:5px 11px;font-size:.8rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:12px}
+th{text-align:left;color:var(--mu);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top;overflow-wrap:anywhere}
+td.n{white-space:nowrap;overflow-wrap:normal}
+.tag{display:inline-block;border-radius:6px;padding:.1em .55em;font-size:.76rem;font-weight:700}
+.ban{background:#4a1218;color:#ff9aa2}.kick{background:#3a2b0c;color:var(--gold)}.unban{background:#0f3324;color:#7ee2a1}
+#msg{min-height:1.5em;color:var(--gold)}
+details{margin-top:1.2em}summary{cursor:pointer;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px}
+</style></head><body>
+<header><div class="top"><h1>Moderation Log</h1><small>Stilton City</small></div></header>
+<main>
+<a class="back" href="/">&larr; Back to the site</a>
+<p id="msg" role="status"></p>
+<div id="view"><section class="panel"><p class="mu">Loading...</p></section></div>
+</main>
+<footer>For Stilton City staff and affiliates. Please do not share screenshots of this page.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script>
+(function(){
+"use strict";
+const $=(q,o)=>(o||document).querySelector(q),view=$("#view");
+let db,uid,role="",tab="black",data={},last=null,find="";
+const say=t=>{$("#msg").textContent=t||""};
+// Names and reasons come from players, so they are only ever put on the page as plain text.
+function el(tag,o,...kids){const e=document.createElement(tag);for(const k in o||{}){if(k==="on")e.addEventListener("click",o[k]);else if(k in e&&k!=="list")e[k]=o[k];else e.setAttribute(k,o[k])}for(const k of kids)if(k!=null)e.append(k);return e}
+const err=e=>e&&e.code==="permission-denied"?"The database said no. The newest rules may not be published yet, or your approval was removed.":e&&e.code==="resource-exhausted"?"The website has used up its daily database limit. It resets at midnight Pacific.":(e&&e.message)||"Something went wrong.";
+const when=t=>new Date(t).toLocaleString([],{dateStyle:"medium",timeStyle:"short"});
+const span=m=>m<0?"Permanent":m<1?"Kick":m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" days";
+const ended=(e,un)=>{const u=un.find(x=>x.who&&x.who===e.who&&x.at>=e.at);return u?"Lifted":e.minutes>=0&&e.at+e.minutes*60000<Date.now()?"Ended":""};
+function show(...n){view.replaceChildren(...n)}
+async function busy(b,f){b.disabled=true;say("");try{await f()}catch(e){say(err(e))}finally{b.disabled=false}}
+
+async function start(){
+  try{
+    // the site's own settings, so nothing is copied here
+    const js=await(await fetch("/app.js")).text(),g=k=>(js.match(new RegExp(k+'\\s*:\\s*"([^"]+)"'))||[])[1];
+    const c={apiKey:g("apiKey"),authDomain:g("authDomain"),projectId:g("projectId"),appId:g("appId")};
+    if(!c.apiKey||!c.projectId)throw new Error("Could not read the site's settings.");
+    firebase.initializeApp(c);db=firebase.firestore();
+    const a=firebase.auth();
+    uid=await new Promise((ok,no)=>{const off=a.onAuthStateChanged(u=>{off();u?ok(u.uid):a.signInAnonymously().then(r=>ok(r.user.uid),no)},no)});
+    const d=await db.collection("modAccess").doc(uid).get();
+    role=d.exists?d.data().role:"";
+    role?await load():ask();
+  }catch(e){show(el("section",{className:"panel"},el("h2",{},"Could not open the log"),el("p",{className:"mu"},err(e))))}
+}
+
+// Approving someone: the PIN is sent together with the change, and the database checks it.
+async function approve(id,to,name,discord,pin){
+  const proof=db.collection("proofs").doc("ma_"+id),b=db.batch();
+  b.set(proof,{pin});b.set(db.collection("modAccess").doc(id),{role:to,name:(name||"").slice(0,80),discord:discord||"",at:Date.now()});
+  try{await b.commit()}catch(e){if(e.code==="permission-denied")throw new Error("Not accepted. Check the Staff PIN, and that the newest rules are published.");throw e}
+  finally{proof.delete().catch(()=>{})}
+}
+
+function ask(){
+  const name=el("input",{id:"nm",maxLength:80,autocomplete:"off"}),pin=el("input",{id:"pin",type:"password",autocomplete:"off"}),n2=el("input",{id:"nm2",maxLength:80,autocomplete:"off"});
+  const b=el("button",{className:"go",on:()=>busy(b,async()=>{if(!name.value.trim())return say("Type your Discord name first.");
+    await db.collection("modRequests").doc(uid).set({name:name.value.trim(),discord:"",kind:"read",at:Date.now()});say("Asked. Staff will see your request on this page. Open it again in this same browser after they approve you.")})},"Ask for access");
+  const s=el("button",{on:()=>busy(s,async()=>{if(!pin.value||!n2.value.trim())return say("Type your name and the Staff PIN.");await approve(uid,"staff",n2.value.trim(),"",pin.value.trim());role="staff";say("");await load()})},"Open as staff");
+  show(el("section",{className:"panel"},el("h2",{},"Staff and affiliates only"),el("p",{className:"mu"},"The log and the Blacklist contain player names, so staff approve each person who can read them. The approval works in this browser only."),
+    el("label",{htmlFor:"nm"},"Your Discord name"),name,el("p",{},b),
+    el("details",{},el("summary",{},"I am staff"),el("label",{htmlFor:"nm2"},"Your name"),n2,el("label",{htmlFor:"pin"},"Staff PIN"),pin,el("p",{},s))),
+    el("section",{className:"panel"},el("h2",{},"Were you banned?"),el("p",{className:"mu"},"The game shows the reason when you are removed. To appeal, ask in our Discord: ",el("a",{href:"https://discord.gg/zzSAyDFReg"},"discord.gg/zzSAyDFReg"),".")));
+}
+
+const rows=q=>q.docs.map(d=>({id:d.id,...d.data()}));
+async function load(){
+  say("");const L=db.collection("modlog");
+  if(tab==="black"){const[a,u]=await Promise.all([L.where("listed","==",1).limit(300).get(),L.where("kind","==","unban").limit(300).get()]);data={list:rows(a).sort((x,y)=>y.at-x.at),un:rows(u)}}
+  else if(tab==="log"){const q=await L.orderBy("at","desc").limit(50).get();last=q.docs.length===50?q.docs[49]:null;data={list:rows(q),un:[]}}
+  else{const[r,a]=await Promise.all([db.collection("modRequests").limit(50).get(),db.collection("modAccess").get()]);data={req:rows(r).sort((x,y)=>y.at-x.at),acc:rows(a)}}
+  draw();
+}
+const go=t=>{tab=t;find="";load().catch(e=>say(err(e)))};
+function draw(){
+  const t=[["black","Blacklist"],["log","All actions"]];if(role==="staff")t.push(["acc","Approvals"]);
+  const bar=el("div",{className:"tabs",role:"tablist"},...t.map(([k,n])=>el("button",{role:"tab","aria-selected":String(k===tab),on:()=>go(k)},n)));
+  show(bar,tab==="acc"?access():list());
+}
+function list(){
+  const f=el("input",{placeholder:"Search name, reason or host","aria-label":"Search",value:find}),box=el("div",{className:"wrap"}),more=el("p",{});
+  const fill=()=>{
+    const q=find.trim().toLowerCase(),r=data.list.filter(e=>!q||[e.name,e.reason,e.by,e.host].join(" ").toLowerCase().includes(q));
+    if(!r.length){box.replaceChildren(el("p",{className:"mu"},q?"Nothing matches.":tab==="black"?"The Blacklist is empty.":"Nothing has been logged yet."));return}
+    const th=el("tr",{},...["When","Player","Action","Length","Reason","By"].concat(role==="staff"?[""]:[]).map(x=>el("th",{},x)));
+    box.replaceChildren(el("table",{},el("thead",{},th),el("tbody",{},...r.map(e=>{
+      const over=tab==="black"?ended(e,data.un):"",act=el("td",{className:"n"});
+      const tr=el("tr",{},el("td",{className:"n"},when(e.at)),el("td",{},e.name),el("td",{className:"n"},el("span",{className:"tag "+(over?"unban":e.kind)},over||({ban:"Ban",kick:"Kick",unban:"Unban"})[e.kind]||e.kind)),el("td",{className:"n"},e.kind==="unban"?"":span(e.minutes)),el("td",{},e.reason||"No reason given"),el("td",{},e.by));
+      if(role==="staff"){
+        if(e.kind==="ban"&&e.who&&!over&&tab==="black"){const b=el("button",{className:"sm",on:()=>confirm("Lift the ban on "+e.name+" on all Stilton servers?")&&busy(b,()=>lift(e))},"Lift ban");act.append(b," ")}
+        const d=el("button",{className:"sm",on:()=>confirm("Delete this entry for good? It does not lift a ban.")&&busy(d,async()=>{await db.collection("modlog").doc(e.id).delete();data.list=data.list.filter(x=>x!==e);fill()})},"Delete");act.append(d);tr.append(act)}
+      return tr}))));
+  };
+  f.addEventListener("input",()=>{find=f.value;fill()});fill();
+  if(tab==="log"&&last){const b=el("button",{on:()=>busy(b,async()=>{const q=await db.collection("modlog").orderBy("at","desc").startAfter(last).limit(50).get();last=q.docs.length===50?q.docs[49]:null;data.list.push(...rows(q));if(!last)more.remove();fill()})},"Show older");more.append(b)}
+  return el("section",{className:"panel"},el("h2",{},tab==="black"?"Blacklist":"All actions"),el("p",{className:"mu"},tab==="black"?"Bans for server crashing, mass RDM or VDM, and NITRP. A ban applies on every Stilton server whose host runs the mod.":"Every kick, ban and unban from official sessions, newest first."),f,box,more);
+}
+async function lift(e){
+  const b=db.batch(),t=Date.now();
+  b.set(db.collection("gamebans").doc(e.who),{active:0,until:0,reason:"",at:t,uid});
+  b.set(db.collection("modlog").doc(),{kind:"unban",name:e.name,who:e.who,reason:"Lifted on the website",minutes:0,by:"Staff",host:"Website",at:t,listed:0,uid});
+  await b.commit();await load();say("Lifted. If "+e.name+" was banned in the game's own menu too, that host also has to unban them there.");
+}
+function access(){
+  const pin=el("input",{type:"password",id:"apin",autocomplete:"off"});
+  const N={read:"Can read",host:"Host: adds bans",staff:"Staff"};
+  const need=(b,f)=>busy(b,async()=>{if(!pin.value.trim())return say("Type the Staff PIN first.");await f();await load()});
+  const req=data.req.map(r=>{const ok=el("button",{className:"sm go",on:()=>need(ok,async()=>{await approve(r.id,r.kind==="host"?"host":"read",r.name,r.discord,pin.value.trim());await db.collection("modRequests").doc(r.id).delete()})},"Approve"),no=el("button",{className:"sm",on:()=>busy(no,async()=>{await db.collection("modRequests").doc(r.id).delete();await load()})},"Decline");
+    return el("tr",{},el("td",{},r.name+(r.discord?" ("+r.discord+")":"")),el("td",{},r.kind==="host"?"Host: their kicks and bans count everywhere":"Read the log"),el("td",{className:"n"},when(r.at)),el("td",{className:"n"},ok," ",no))});
+  const acc=data.acc.map(a=>{const x=el("button",{className:"sm",disabled:a.id===uid,on:()=>confirm("Remove access for "+a.name+"?")&&busy(x,async()=>{await db.collection("modAccess").doc(a.id).delete();await load()})},a.id===uid?"You":"Remove");
+    return el("tr",{},el("td",{},a.name+(a.discord?" ("+a.discord+")":"")),el("td",{},N[a.role]||a.role),el("td",{className:"n"},when(a.at)),el("td",{className:"n"},x))});
+  const T=(h,r,none)=>r.length?el("div",{className:"wrap"},el("table",{},el("thead",{},el("tr",{},...h.map(x=>el("th",{},x)))),el("tbody",{},...r))):el("p",{className:"mu"},none);
+  return el("section",{className:"panel"},el("h2",{},"Waiting for approval"),el("p",{className:"mu"},"Names are typed by the person asking, so check with them on Discord first. Only approve hosts you trust: their bans apply on every Stilton server right away."),
+    el("label",{htmlFor:"apin"},"Staff PIN"),pin,T(["Who","Wants to","Asked",""],req,"Nobody is waiting."),el("h2",{style:"margin-top:1.4em"},"Approved"),T(["Who","Can","Since",""],acc,"Nobody yet."));
+}
+start();
+})();
+</script></body></html>
