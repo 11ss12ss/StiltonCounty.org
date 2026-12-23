@@ -75,6 +75,11 @@
       <li>Your browser type (for example "Chrome on Windows") and when you last visited.</li>
     </ul>
 
+    <h3>Bans in our game servers</h3>
+    <p>When a host removes a player from an official Stilton City session, we log the player's in-game name,
+       the reason, the length, who did it, and a scrambled version of their game ID, so bans work on all
+       our servers. Only staff and affiliates approved by staff can read this log.</p>
+
     <h3>Why</h3>
     <p>To protect the site from attacks and abuse, and to enforce bans. We do not sell it,
        share it for advertising, or use it for anything else.</p>
