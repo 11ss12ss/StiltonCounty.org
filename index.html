@@ -11,7 +11,7 @@
 :root{--bg:#081326;--panel:#0f2347;--panel2:#132b57;--bd:#24407a;--tx:#eef3fb;--mu:#9db0d0;--red:#e11d2e;--blue:#2f5bd1;--light:#e8f1fb}
 *{box-sizing:border-box}
 body{margin:0;font:16px system-ui,"Segoe UI",sans-serif;color:var(--tx);min-height:100vh;
- background:radial-gradient(1200px 500px at 50% -100px,#17356b,transparent),linear-gradient(180deg,#081326,#0b1b38)}
+ background:linear-gradient(180deg,#081326,#0b1b38)}
 header{background:linear-gradient(90deg,#0a1a38,#122a58);border-bottom:3px solid var(--red)}
 .top{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .top img{height:58px;border-radius:8px;display:block}
@@ -54,9 +54,6 @@ select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;back
 @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.12)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,191,36,.55)}70%{box-shadow:0 0 0 8px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
-body::before{width:420px;height:420px;background:rgba(47,91,209,.28);top:8%;left:-120px}
-body::after{width:380px;height:380px;background:rgba(225,29,46,.16);bottom:5%;right:-100px}
 header{position:relative;border-bottom:0}
 
 nav button{position:relative;transition:background .2s,transform .15s}
@@ -165,4 +162,5 @@ body.wide main{padding:0 clamp(14px,2.2vw,44px)}
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="app.js?v=20261224a"></script>
 <script src="server-tab.js?v=1"></script>
-<script src="privacy-notice.js?v=13"></script><script>(function(){const b=document.getElementById("menubtn"),n=document.getElementById("nav"),set=o=>{document.body.classList.toggle("menu",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>set(!document.body.classList.contains("menu"));n.addEventListener("click",()=>set(false));addEventListener("keydown",e=>e.key==="Escape"&&set(false))})();</script></body></html>
+<script src="privacy-notice.js?v=13"></script><script src="egg.js?v=2"></script>
+<script>(function(){const b=document.getElementById("menubtn"),n=document.getElementById("nav"),set=o=>{document.body.classList.toggle("menu",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>set(!document.body.classList.contains("menu"));n.addEventListener("click",()=>set(false));addEventListener("keydown",e=>e.key==="Escape"&&set(false))})();</script></body></html>
