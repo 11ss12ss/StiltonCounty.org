@@ -37,6 +37,7 @@
   .rpn-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9998;background:var(--panel,#0f2347);
     color:var(--mu,#9db0d0);border:1px solid var(--bd,#24407a);border-radius:999px;padding:4px 12px;
     font-size:12px;cursor:pointer}
+  .rpn-pill.in-foot{position:static;transform:none;font-size:.82rem;padding:7px 14px;opacity:1}
   .rpn-pill:hover{color:var(--tx,#eef3fb)}
   .rpn-shade{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;
     align-items:center;justify-content:center;padding:16px}
@@ -120,7 +121,9 @@
     pill.className = "rpn-pill";
     pill.textContent = "Privacy";
     pill.onclick = openDetails;
-    document.body.appendChild(pill);
+    const tools = document.getElementById("foottools");
+    if (tools) pill.classList.add("in-foot");
+    (tools || document.body).appendChild(pill);
   }
 
   function showBanner() {
