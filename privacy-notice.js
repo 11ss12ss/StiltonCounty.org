@@ -79,6 +79,7 @@
     <p>When a host removes a player from an official Stilton City session, we log the player's in-game name,
        the reason, the length, who did it, and a scrambled version of their game ID, so bans work on all
        our servers. Only staff and affiliates approved by staff can read this log.</p>
+    <p>If our mod's own script files were changed on your PC, the mod reports which ones, its version and a scrambled version of your game ID, so the host of an official session can see it.</p>
 
     <h3>Why</h3>
     <p>To protect the site from attacks and abuse, and to enforce bans. We do not sell it,

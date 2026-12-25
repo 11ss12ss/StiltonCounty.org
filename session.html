@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One-session MDT | Stilton City</title>
+<title>Get the MDT | Stilton City</title>
 <link rel="shortcut icon" href="/favicon.ico">
-<meta name="description" content="Use the Stilton MDT in Brick Rigs for one session. It removes itself afterwards.">
+<meta name="description" content="Get the Stilton MDT for Brick Rigs: 911, dispatch and your bank on screen.">
 <style>
 :root{--bg:#081326;--panel:#0f2347;--bd:#24407a;--tx:#eef3fb;--mu:#9db0d0;--red:#e11d2e}
 *{box-sizing:border-box}
@@ -28,32 +28,30 @@ li{margin:.3em 0}
 code{background:#132b57;border-radius:4px;padding:.1em .35em;font-size:.9em}
 footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px}
 </style></head><body>
-<header><div class="top"><h1>One-session MDT</h1><small>Stilton City</small></div></header>
+<header><div class="top"><h1>Get the MDT</h1><small>Stilton City</small></div></header>
 <main>
 <a class="back" href="/">&larr; Back to the site</a>
 <section class="panel">
 <p class="meta"><strong style="color:#f5c15c">EXPERIMENTAL VERSION</strong> &middot; new and still being tested, so you may hit bugs or crashes.</p>
-<h2>Try the MDT for one session</h2>
+<h2>Get the MDT</h2>
 <p>The server you are on uses the Stilton MDT: 911, dispatch and the bank on your screen. It is optional. You can play without it.</p>
+<a class="btn" href="downloads/experimental/StiltonMods-zip.zip" download>Download the zip</a>
+<p class="meta">About 9&nbsp;MB &middot; Windows 10 and 11</p>
 <ol>
-<li>Close Brick Rigs, then download the launcher and open it.</li>
-<li>Choose <strong>Use for one session</strong>, read what it does, and agree if you want it.</li>
-<li>Play. Press <strong>F4</strong> in game to open the MDT.</li>
-<li>Close Brick Rigs when you are done. The MDT is removed.</li>
+<li>Install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++</a> if you do not have it. Without it the mods do not load. Not sure? Just run it, that is safe.</li>
+<li>Close Brick Rigs and extract the whole zip (right-click it &rarr; Extract All).</li>
+<li>In Steam, right-click Brick Rigs &rarr; Manage &rarr; Browse local files, then open <code>BrickRigs</code> &rarr; <code>Binaries</code> &rarr; <code>Win64</code>.</li>
+<li>Copy <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the zip into it. Choose Replace if Windows asks.</li>
+<li>Start the game and press <strong>F4</strong> in a match.</li>
 </ol>
-<a class="btn" href="downloads/experimental/StiltonLauncher.exe" download>Download the launcher</a>
-<p class="meta">About 9&nbsp;MB &middot; Windows 10 and 11 &middot; already have it? <a href="stilton://session">Open the launcher</a></p>
-
 <h3>What it changes on your PC</h3>
 <ul>
-<li>It adds a script loader (UE4SS) and the MDT to your Brick Rigs folder, and nothing else.</li>
-<li>While you play, a small helper connects to stiltoncounty.org for calls and your bank.</li>
-<li>When you close the game, those files and any login you made in the MDT are deleted. If your PC shuts down first, that happens the next time you sign in to Windows.</li>
-<li>The host cannot install or start anything on your PC. It only happens if you agree.</li>
+<li>It adds a script loader (UE4SS) and our mods to your Brick Rigs folder, and nothing else.</li>
+<li>While you play, a small helper connects to stiltoncounty.org for calls and your bank. It stops when you close the game.</li>
+<li>The mod checks its own script files. If they were changed, you see a notice, and the host of an official session can see it too.</li>
+<li><strong>To remove it,</strong> close the game and delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder again. Other UE4SS mods go with it.</li>
 </ul>
-<p>It only works on a game without other mods, so that it can remove every trace.</p>
-<h3>If Windows shows a warning</h3>
-<p>Windows shows &ldquo;Windows protected your PC&rdquo; for programs it has not seen often, and this one is not code-signed yet. Only continue if you downloaded it from stiltoncounty.org. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<p><a href="mods.html#experimental">More about our mods</a></p>
 </section>
 </main>
 <footer>Stilton City. Not affiliated with the makers of Brick Rigs.</footer>
