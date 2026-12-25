@@ -9,18 +9,12 @@
     const n = performance.now();
     clicks = clicks.filter((t) => n - t < 2500);
     clicks.push(n);
-    if (clicks.length >= 7 && !busy) { clicks = []; chase(); }
+    if (clicks.length >= 7 && !busy) { clicks = []; busy = true; load().then(chase).catch(() => { busy = false; }); }
   });
 
-  const CHEESE = `<svg viewBox="0 0 100 100"><path d="M50 50L92 26A48 48 0 1 0 92 74Z" fill="#f5c542" stroke="#b97c14" stroke-width="4" stroke-linejoin="round"/>
-    <g fill="#dda022"><circle cx="30" cy="30" r="8"/><circle cx="58" cy="20" r="5"/><circle cx="24" cy="60" r="6"/><circle cx="50" cy="78" r="9"/><circle cx="74" cy="78" r="4"/></g>
-    <g fill="#2a1d08"><circle cx="42" cy="44" r="4.5"/><circle cx="60" cy="38" r="4.5"/></g><path d="M40 58q9 8 16 0" fill="none" stroke="#2a1d08" stroke-width="3.5" stroke-linecap="round"/></svg>`;
-  const CAR = `<svg viewBox="0 0 170 90"><path d="M50 40L64 16h46l20 24z" fill="#bcd6f5" stroke="#0d1730" stroke-width="4" stroke-linejoin="round"/>
-    <g><circle cx="98" cy="30" r="10" fill="#a9a9b4"/><circle cx="91" cy="20" r="5.5" fill="#a9a9b4"/><circle cx="104" cy="19" r="5.5" fill="#a9a9b4"/><circle cx="91" cy="20" r="2.6" fill="#ff9fb0"/><circle cx="104" cy="19" r="2.6" fill="#ff9fb0"/><circle cx="102" cy="28" r="1.8" fill="#111"/><circle cx="108" cy="32" r="2.2" fill="#ff9fb0"/></g>
-    <path d="M84 16v24" stroke="#0d1730" stroke-width="4"/><rect x="6" y="39" width="158" height="30" rx="7" fill="#fff" stroke="#0d1730" stroke-width="4"/><path d="M8 55h154v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#1d3f9c"/>
-    <text x="84" y="53" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#0d1730" class="t">SCPD</text>
-    <rect class="r" x="74" y="8" width="13" height="8" rx="2" fill="#e11d2e"/><rect class="b" x="88" y="8" width="13" height="8" rx="2" fill="#2f5bd1"/><rect x="156" y="44" width="8" height="8" rx="2" fill="#ffe28a"/>
-    <g class="w"><circle cx="40" cy="70" r="14" fill="#161a24"/><path d="M40 60v20M30 70h20" stroke="#9aa3b5" stroke-width="4"/></g><g class="w"><circle cx="130" cy="70" r="14" fill="#161a24"/><path d="M130 60v20M120 70h20" stroke="#9aa3b5" stroke-width="4"/></g></svg>`;
+  const CHEESE = '<img src="egg-cheese.webp" alt="">';
+  const CAR = '<img src="egg-car.webp" alt=""><i class="b"></i><i class="r"></i>';
+  const load = () => Promise.all(["egg-cheese.webp", "egg-car.webp"].map((u) => { const m = new Image(); m.src = u; return m.decode(); }));
 
   // little cartoon bounces, only when sounds are on
   function boing(at, hz) {
@@ -40,8 +34,8 @@
     const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, box = document.createElement("div");
     box.id = "cheese";
     box.innerHTML = `<style>#cheese{position:fixed;inset:auto 0 0 0;height:230px;z-index:99990;pointer-events:none;overflow:hidden}
-      #cheese>div{position:absolute;left:0;bottom:8px;will-change:transform}#cheese svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}
-      #cheese .w{transform-box:fill-box;transform-origin:center}
+      #cheese>div{position:absolute;left:0;bottom:8px;will-change:transform}#cheese img{display:block;width:100%}#cheese .k img{filter:drop-shadow(0 0 1.5px #b9cdf0) drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+      #cheese i{position:absolute;width:26%;aspect-ratio:1;top:-20%;border-radius:50%}#cheese .b{left:19%;background:radial-gradient(circle,rgba(70,130,255,.85),transparent 65%)}#cheese .r{left:33%;background:radial-gradient(circle,rgba(255,60,70,.85),transparent 65%)}
       #cheese p{position:absolute;z-index:1;left:50%;top:0;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:10px;background:#f5c542;color:#2a1d08;font-weight:700;width:max-content;max-width:calc(100vw - 28px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}</style>
       <p role="status"></p><div class="c">${CHEESE}</div><div class="k">${CAR}</div>`;
     document.body.appendChild(box);
@@ -53,23 +47,22 @@
       say.textContent = "SCPD has arrested a suspicious cheese."; await wait(4500);
     } else {
       // from x1 to x2 with small hops; dir -1 = to the left
-      const run = (d, x1, x2, ms, hop, flip) => { const f = [], n = 28; for (let i = 0; i <= n; i++) f.push({ transform: `translate(${x1 + (x2 - x1) * i / n}px,${-Math.abs(Math.sin(i / n * Math.PI * 7)) * hop}px)${flip ? " scaleX(-1)" : ""}` }); return d.animate(f, { duration: ms, fill: "both" }).finished; };
+      const run = (d, x1, x2, ms, hop) => { const f = [], n = 28; for (let i = 0; i <= n; i++) f.push({ transform: `translate(${x1 + (x2 - x1) * i / n}px,${-Math.abs(Math.sin(i / n * Math.PI * 7)) * hop}px)` }); return d.animate(f, { duration: ms, fill: "both" }).finished; };
       const spin = (el, turns, ms) => el.animate([{ transform: "rotate(0)" }, { transform: `rotate(${turns * 360}deg)` }], { duration: ms, fill: "both" });
-      const lights = [box.querySelector(".r").animate({ opacity: [1, .25, 1] }, { duration: 900, iterations: 99 }), box.querySelector(".b").animate({ opacity: [.25, 1, .25] }, { duration: 900, iterations: 99 })];
-      const cw = 92 * small, kw = 175 * small, gap = 70 * small, ms = 4200;
+      const lights = [box.querySelector(".r").animate({ opacity: [1, .1, 1] }, { duration: 900, iterations: 99 }), box.querySelector(".b").animate({ opacity: [.1, 1, .1] }, { duration: 900, iterations: 99 })];
+      const cw = 110 * small, kw = 215 * small, gap = 70 * small, ms = 4200;
       size(c, cw); size(k, kw);
       say.textContent = "SCPD is in pursuit of a suspicious cheese.";
-      spin(c.firstChild, 5, ms); box.querySelectorAll(".w").forEach((w) => spin(w, 9, ms));
+      spin(c.firstChild, 5, ms);
       for (let i = 0; i < 7; i++) boing(i * ms / 7000 + .05, 210);
       await Promise.all([run(c, 0, W + kw + gap, ms, 34), run(k, -kw - gap, W, ms, 5)]);
       await wait(700);
       const big = Math.min(210, W * .42);
       size(c, big);
       say.textContent = "Update: the cheese is now in pursuit of SCPD.";
-      box.querySelector(".t").setAttribute("transform", "translate(168 0) scale(-1 1)");      // keep SCPD readable while the car is mirrored
-      spin(c.firstChild, -4, ms); box.querySelectorAll(".w").forEach((w) => spin(w, 12, ms));
+      spin(c.firstChild, -4, ms);
       for (let i = 0; i < 7; i++) boing(i * ms / 7000 + .05, 95);
-      await Promise.all([run(k, W, -kw - gap - big, ms, 9, true), run(c, W + kw + gap, -big, ms, 26)]);
+      await Promise.all([run(k, W, -kw - gap - big, ms, 9), run(c, W + kw + gap, -big, ms, 26)]);
       lights.forEach((a) => a.cancel());
     }
     box.remove(); busy = false;
