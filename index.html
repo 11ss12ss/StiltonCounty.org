@@ -58,7 +58,7 @@ body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;
 body::before{width:420px;height:420px;background:rgba(47,91,209,.28);top:8%;left:-120px}
 body::after{width:380px;height:380px;background:rgba(225,29,46,.16);bottom:5%;right:-100px}
 header{position:relative;border-bottom:0}
-.top img{user-select:none;-webkit-user-select:none;touch-action:manipulation}.top img:active{transform:scale(.96)}
+
 nav button{position:relative;transition:background .2s,transform .15s}
 nav button:not(.on)::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 nav button:not(.on):hover::after{transform:scaleX(1)}nav button:hover{transform:translateY(-1px)}
@@ -165,5 +165,4 @@ body.wide main{padding:0 clamp(14px,2.2vw,44px)}
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="app.js?v=20261224a"></script>
 <script src="server-tab.js?v=1"></script>
-<script src="privacy-notice.js?v=13"></script><script src="egg.js?v=1"></script>
-<script>(function(){const b=document.getElementById("menubtn"),n=document.getElementById("nav"),set=o=>{document.body.classList.toggle("menu",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>set(!document.body.classList.contains("menu"));n.addEventListener("click",()=>set(false));addEventListener("keydown",e=>e.key==="Escape"&&set(false))})();</script></body></html>
+<script src="privacy-notice.js?v=13"></script><script>(function(){const b=document.getElementById("menubtn"),n=document.getElementById("nav"),set=o=>{document.body.classList.toggle("menu",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>set(!document.body.classList.contains("menu"));n.addEventListener("click",()=>set(false));addEventListener("keydown",e=>e.key==="Escape"&&set(false))})();</script></body></html>
