@@ -443,6 +443,28 @@ Section 5. Representation
 Every person appearing before the court may represent themselves or be represented by a lawyer.
 Section 6. Applying These Articles
 Articles XVI to XX, and Sections 14 to 33 of Article XIII, apply only to conduct that happens after they are published, as required by Article VIII, Section 1.
+Section 7. SCPD Liability
+If an SCPD officer is found to be at fault for their own actions, the officer is personally responsible. The Stilton City Police Department is not liable for any lawsuit that officer faces as a result, or for any money they are ordered to pay. A person who wants to sue over an officer's actions must file the case against the officer, not the department.
+Section 8. Protection of the City and Its Departments
+Section 7 applies in the same way to Stilton City and all of its departments, including fire, medical and railway services, and to their members and employees. The city or a department may only be sued when its own written policy, or an order from its leadership, directly caused the harm.
+Section 9. Actions in Good Faith
+The city, its departments and their members are not liable for reasonable actions taken in good faith while doing their duties. This includes emergency responses, pursuits, lawful arrests, lawful use of force, firefighting and rescue. It does not cover deliberate misconduct or serious recklessness.
+Section 10. Complaint First
+Before suing the city or a department, a person must send it a written complaint and give it 7 days to respond. A case filed without this step will be dismissed, but may be filed again once the step is done.
+Section 11. Time Limit
+The written complaint must be sent within 7 days of the incident. The lawsuit must be filed within 7 days after the department responds, or after its time to respond has run out.
+Section 12. Evidence
+The person suing must prove their case with clear evidence, such as a video, screenshots or witnesses. A claim without evidence will be dismissed.
+Section 13. Injury Claims
+Money cannot be awarded for roleplayed injuries, medical bills, or pain and suffering while the city has no working hospital and medical billing system.
+Section 14. Limit on Awards
+The city or a department cannot be ordered to pay more than 5,000 SB in total for one incident, no matter how many people sue. Only proven losses may be awarded, not extra money as punishment.
+Section 15. One Case per Incident
+Claims about the same incident must be handled together in one case. A case that has been decided cannot be filed again unless there is important new evidence. This does not affect the right to appeal.
+Section 16. False or Abusive Lawsuits
+A person who knowingly files a false lawsuit, or files one only to harass or troll, may be fined up to 1,000 SB by the judge. Losing a case is not, on its own, a reason for a fine.
+Section 17. What These Protections Do Not Cover
+Sections 7 to 16 do not protect anyone from criminal charges, department discipline or removal from office. They do not stop a person from reporting misconduct.
 
 Article XX  Railway Rules and Regulations
 Issued by the Stilton Railway Administration, Railway Operations & Passenger Services Division. These regulations are part of the Stilton City Laws and remain subject to this Constitution.
