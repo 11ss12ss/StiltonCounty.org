@@ -29,9 +29,6 @@ li{margin:.3em 0}
 .meta{color:var(--mu);font-size:.85rem}
 code{background:#132b57;border-radius:4px;padding:.1em .35em;font-size:.9em}
 footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px}
-.exp{border-color:#7a5a1c}
-.tag{display:inline-block;background:#3a2b0c;color:#f5c15c;border:1px solid #7a5a1c;border-radius:6px;padding:.15em .6em;font-size:.72rem;font-weight:700;letter-spacing:.12em;margin-bottom:.7em}
-.btn.x{background:#f5c15c;color:#1b1303}
 </style></head><body>
 <header><div class="top"><h1>Brick Rigs Mods</h1><small>Republic of Stilton (ROS)</small></div></header>
 <main>
@@ -39,73 +36,43 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 
 <section class="panel">
 <h2>Stilton Mod Pack</h2>
-<p>The normal version. Pick this one if you are not sure.</p>
-<p>All four of our Brick Rigs mods in one download, with one installer.</p>
+<p>All our Brick Rigs mods in one download, with the Stilton MDT: dispatch, 911 and your bank on screen.</p>
 <a class="btn" href="downloads/StiltonModPack.zip" download>Download the mod pack</a>
-<a class="btn x" href="#experimental">Experimental version</a>
-<p class="meta"><strong>Red:</strong> the normal version, tested and stable. <strong>Yellow:</strong> the new MDT, still being tested.</p>
-<p class="meta">Zip file, about 9&nbsp;MB &middot; Windows &middot; made for Brick Rigs 1.11.8</p>
-
-<h3>What is in it</h3>
-<ul>
-<li><strong>Solid Debris</strong> &ndash; bricks that break off a build are solid in multiplayer, like in singleplayer.</li>
-<li><strong>Realistic Fire</strong> &ndash; fire burns longer, climbs, follows materials (wood burns, metal does not), weakens buildings until burned parts give way, and throws tall smoke. Includes a long-reach fire hose mode for the extinguisher.</li>
-<li><strong>Medical</strong> &ndash; injuries heal far more slowly, and a badly hurt character blacks out until they recover or someone helps them.</li>
-<li><strong>Stilton CAD</strong> &ndash; the Stilton City CAD on screen: calls, units, your status and panic alerts. <strong>SCPD and SCFD members only:</strong> click Log in once to sign in with Discord, and the CAD appears if your roles allow it.</li>
-</ul>
-
-<h3>Bank</h3>
-<p>Your Stilton City bank works in game too: see your balance, pay other players, and charge customers if you run a shop (they accept or decline on their screen). To link it, open <strong>Bank</strong> on this site and press <strong>Link Brick Rigs</strong> while the game is running on the same PC.</p>
-
-<h3>Updates</h3>
-<p>You only download the pack once. To get the newest version, start Brick Rigs, then press this button:</p>
-<a class="btn" href="http://localhost:47822/update" target="_blank" rel="noopener">Update my mods</a>
-<p class="meta">Brick Rigs has to be running on this PC with the mod pack installed. The update downloads straight away and installs itself when you close the game. In game, an <strong>Update mods</strong> button also appears when there is a new version (press F4 for the mouse).</p>
-
-<h3>Buttons</h3>
-<p>Press <strong>F4</strong> in game for the mouse cursor, then use the buttons in the top-right corner to switch realistic fire, the fire hose and solid debris on or off. Press F4 again to get back to playing.</p>
-
-<h3>Who needs it</h3>
-<p>Solid Debris, Realistic Fire and Medical change the game for everyone only when the <strong>host</strong> runs them, so their buttons only matter on the host&rsquo;s PC. Stilton CAD works for any SCPD or SCFD member who installs it.</p>
+<p class="meta">Version 2026.12.24.2 &middot; zip file, about 9&nbsp;MB &middot; Windows 10 and 11 &middot; made for Brick Rigs 1.11.8</p>
 
 <h3>Install</h3>
-<ol>
-<li>Close Brick Rigs.</li>
-<li>Extract the whole zip to a folder (right-click the zip &rarr; Extract All).</li>
-<li>Double-click <code>Install.bat</code>. It finds your Brick Rigs folder and copies the mods in. Windows may ask whether to run it because it came from the internet; choose Run, or More info &rarr; Run anyway.</li>
-<li>Start the game. The first start takes about a minute longer than usual.</li>
-</ol>
-
-<h3>Remove</h3>
-<p>Run <code>Uninstall.bat</code> from the same folder, or follow the by-hand steps in the zip&rsquo;s README.</p>
-
-<h3>Good to know</h3>
-<ul>
-<li>The mods run on UE4SS, an unofficial open-source script loader for Unreal Engine games, which is included in the zip. It is not made or supported by the Brick Rigs developers.</li>
-<li>A game update can break them. If Brick Rigs will not start after an update, uninstall the pack.</li>
-<li>Stilton CAD runs a small hidden helper while the game is open so it can reach the CAD. It closes itself when the game closes.</li>
-<li>Bigger flames and smoke columns are only drawn on the host&rsquo;s screen.</li>
-</ul>
-</section>
-<section class="panel exp" id="experimental">
-<span class="tag">EXPERIMENTAL</span>
-<h2>The new MDT</h2>
-<p>All our mods with a full police and fire terminal (MDT) that replaces the old CAD. It is new and still being tested, so you may hit bugs or crashes.</p>
-<a class="btn x" href="downloads/experimental/StiltonMods-zip.zip" download>Download the zip</a>
-<p class="meta">Version 2026.12.24.2 &middot; about 9&nbsp;MB &middot; Windows 10 and 11</p>
-<p>There is no program to run. You copy the files in yourself:</p>
 <ol>
 <li>Install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++</a> if you do not have it. Without it the mods do not load. Not sure? Just run it, that is safe.</li>
 <li>Close Brick Rigs and extract the whole zip (right-click it &rarr; Extract All).</li>
 <li>In Steam, right-click Brick Rigs &rarr; Manage &rarr; Browse local files, then open <code>BrickRigs</code> &rarr; <code>Binaries</code> &rarr; <code>Win64</code>.</li>
 <li>Copy <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the zip into it. Choose Replace if Windows asks.</li>
-<li>Start the game and press <strong>F4</strong> in a match. To remove the mods, delete those two again.</li>
+<li>Start the game and press <strong>F4</strong> in a match. The first start can take a little longer.</li>
 </ol>
+
+<h3>Updates</h3>
+<p>Already have our mods? Start Brick Rigs, then press this button:</p>
+<a class="btn" href="http://localhost:47822/update" target="_blank" rel="noopener">Update my mods</a>
+<p class="meta">Brick Rigs has to be running on this PC with the mods installed. The update downloads straight away and installs itself when you close the game. Your login and bank link are kept. You can also do the install steps above again.</p>
+
+<h3>What is in it</h3>
 <ul>
-<li>Press <strong>F4</strong> in game for dispatch, units, BOLOs, warrants, 911 and your bank in one window.</li>
-<li><strong>Update:</strong> press F4 in game, then Settings, then <strong>Update now</strong>. Or do the steps above again. Your login and bank link are kept.</li>
-<li><strong>Modified mods:</strong> the mod checks its own script files. If they were changed, you see a notice, and the host of an official session can see it too. <code>settings.lua</code> files and your other mods are not checked.</li>
-<li><strong>Going back:</strong> delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder. After that, install the normal mod pack above.</li>
+<li><strong>Stilton MDT:</strong> dispatch, units, BOLOs, warrants, 911 and your bank in one window. Everyone can call 911 and use the bank. SCPD and SCFD members log in with Discord once for the rest.</li>
+<li><strong>Realistic Fire:</strong> fire burns longer, spreads and weakens buildings.</li>
+<li><strong>Heavy Crashes:</strong> camera shake, a bigger bang and a harder shove when vehicles hit.</li>
+<li><strong>Solid Debris:</strong> bricks that break off stay solid in multiplayer.</li>
+<li><strong>Medical:</strong> injuries heal slowly, and a badly hurt character blacks out.</li>
+</ul>
+<p>Fire, crashes, debris and Medical only work in games where the <strong>host</strong> has the mods. You can switch fire, the fire hose, crashes and debris on or off with <strong>F4</strong>, then Settings.</p>
+
+<h3>Remove</h3>
+<p>Close the game, then delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the <code>Win64</code> folder. Other UE4SS mods go with it.</p>
+
+<h3>Good to know</h3>
+<ul>
+<li>The mods run on UE4SS, an unofficial open-source script loader for Unreal Engine games, which is included in the zip. It is not made or supported by the Brick Rigs developers.</li>
+<li>A game update can break them. If Brick Rigs will not start after an update, remove the mods until there is a new version.</li>
+<li>While the game is open, a small hidden helper connects to stiltoncounty.org. It closes itself when the game closes.</li>
+<li>The mod checks its own script files. If they were changed, you see a notice, and the host of an official session can see it too. <code>settings.lua</code> files and your other mods are not checked.</li>
 </ul>
 </section>
 </main>
