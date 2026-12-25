@@ -37,18 +37,17 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 <a class="btn" href="downloads/StiltonModPack.zip" download>Download the zip</a>
 <p class="meta">About 9&nbsp;MB &middot; Windows 10 and 11</p>
 <ol>
-<li>Install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++</a> if you do not have it. Without it the mods do not load. Not sure? Just run it, that is safe.</li>
 <li>Close Brick Rigs and extract the whole zip (right-click it &rarr; Extract All).</li>
-<li>In Steam, right-click Brick Rigs &rarr; Manage &rarr; Browse local files, then open <code>BrickRigs</code> &rarr; <code>Binaries</code> &rarr; <code>Win64</code>.</li>
-<li>Copy <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the zip into it. Choose Replace if Windows asks.</li>
-<li>Start the game and press <strong>F4</strong> in a match.</li>
+<li>Open the new folder and double-click <strong>Install.bat</strong>. It finds your game and copies the mods in. If Microsoft Visual C++ is missing, it offers to download it.</li>
+<li>Start the game and press <strong>F4</strong> in a match. The first start can take a little longer.</li>
 </ol>
+<p class="meta">Windows may ask if you want to run a file from the internet, because it is not signed. Only run it if you downloaded it from stiltoncounty.org. Rather not run it? <code>README.txt</code> in the zip explains how to copy the files in by hand.</p>
 <h3>What it changes on your PC</h3>
 <ul>
 <li>It adds a script loader (UE4SS) and our mods to your Brick Rigs folder, and nothing else.</li>
 <li>While you play, a small helper connects to stiltoncounty.org for calls and your bank. It stops when you close the game.</li>
 <li>The mod checks its own script files. If they were changed, you see a notice, and the host of an official session can see it too.</li>
-<li><strong>To remove it,</strong> close the game and delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder again. Other UE4SS mods go with it.</li>
+<li><strong>To remove it,</strong> close the game and run <code>Uninstall.bat</code>. Your other UE4SS mods stay.</li>
 </ul>
 <p><a href="mods.html">More about our mods</a></p>
 </section>

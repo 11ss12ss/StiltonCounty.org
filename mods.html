@@ -42,17 +42,16 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 
 <h3>Install</h3>
 <ol>
-<li>Install <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++</a> if you do not have it. Without it the mods do not load. Not sure? Just run it, that is safe.</li>
 <li>Close Brick Rigs and extract the whole zip (right-click it &rarr; Extract All).</li>
-<li>In Steam, right-click Brick Rigs &rarr; Manage &rarr; Browse local files, then open <code>BrickRigs</code> &rarr; <code>Binaries</code> &rarr; <code>Win64</code>.</li>
-<li>Copy <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the zip into it. Choose Replace if Windows asks.</li>
+<li>Open the new folder and double-click <strong>Install.bat</strong>. It finds your game and copies the mods in. If Microsoft Visual C++ is missing, it offers to download it.</li>
 <li>Start the game and press <strong>F4</strong> in a match. The first start can take a little longer.</li>
 </ol>
+<p class="meta">Windows may ask if you want to run a file from the internet, because it is not signed. Only run it if you downloaded it from stiltoncounty.org. Rather not run it? <code>README.txt</code> in the zip explains how to copy the files in by hand.</p>
 
 <h3>Updates</h3>
 <p>Already have our mods? Start Brick Rigs, then press this button:</p>
 <a class="btn" href="http://localhost:47822/update" target="_blank" rel="noopener">Update my mods</a>
-<p class="meta">Brick Rigs has to be running on this PC with the mods installed. The update downloads straight away and installs itself when you close the game. Your login and bank link are kept. You can also do the install steps above again.</p>
+<p class="meta">Brick Rigs has to be running on this PC with the mods installed. The update downloads straight away and installs itself when you close the game. Your login and bank link are kept. You can also download the new zip and run Install.bat again.</p>
 
 <h3>What is in it</h3>
 <ul>
@@ -65,7 +64,7 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px 16px 32px
 <p>Fire, crashes, debris and Medical only work in games where the <strong>host</strong> has the mods. You can switch fire, the fire hose, crashes and debris on or off with <strong>F4</strong>, then Settings.</p>
 
 <h3>Remove</h3>
-<p>Close the game, then delete <code>dwmapi.dll</code> and the <code>ue4ss</code> folder from the <code>Win64</code> folder. Other UE4SS mods go with it.</p>
+<p>Close the game and run <strong>Uninstall.bat</strong> from the same folder. Your other UE4SS mods stay.</p>
 
 <h3>Good to know</h3>
 <ul>
