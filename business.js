@@ -1,8 +1,8 @@
-/* Business tools: team and wages, hiring, and the job board. Uses the company bank account (c_<Discord ID>).
+/* Business tools: team and wages, hiring, and the job board. Uses the company bank accounts (c_<Discord ID>, then _2 to _5).
    Collections: businesses/{cid}, businesses/{cid}/private/team (owner only), businesses/{cid}/apps/{Discord ID}. */
 const BZ_MAX = 40, BZ_JOBS = 6;
-let BZ = null, JB = null, bzBusy = false;
-const bzCo = () => "c_" + S.user.id, bzRef = (c) => db.collection("businesses").doc(c || bzCo()), bzTeamRef = () => bzRef().collection("private").doc("team");
+let BZ = null, JB = null, bzBusy = false, bzAt = "", bzCos = [];      // bzAt: the company in view
+const bzCo = () => bzAt, bzRef = (c) => db.collection("businesses").doc(c || bzCo()), bzTeamRef = () => bzRef().collection("private").doc("team");
 const bzList = (t) => { try { const l = JSON.parse(t || "[]"); return Array.isArray(l) ? l.filter((x) => x && typeof x === "object") : []; } catch { return []; } };
 const bzCut = (t, n) => String(t == null ? "" : t).trim().replace(/\s+/g, " ").slice(0, n);
 const bzJobs = (d) => bzList(d && d.jobs).slice(0, BZ_JOBS).map((j) => ({ t: bzCut(j.t, 40), p: bzCut(j.p, 40), d: bzCut(j.d, 200) })).filter((j) => j.t);
@@ -16,14 +16,16 @@ async function business() {
   const box = pv(), mine = () => PT_TAB === "biz" && document.body.contains(box);
   box.innerHTML = LOADER(1); BZ = null;
   let acct = null;
-  try { await authed(); const d = await db.collection("accounts").doc(bzCo()).get(); acct = d.exists ? d.data() : null; }
+  try { await authed(); bzCos = await myCompanies(); }
   catch (e) {
     if (!mine()) return;
-    box.innerHTML = `<div class="panel"><h3>Business</h3><p class="sub" style="margin:0">${e && e.code === "permission-denied" ? "Your company account is linked to a different browser. Ask staff to unlink it, then claim it in the Bank tab here." : esc(bzErr(e))}</p></div>`; return;
+    box.innerHTML = `<div class="panel"><h3>Business</h3><p class="sub" style="margin:0">${esc(bzErr(e))}</p></div>`; return;
   }
   if (!mine()) return;
-  if (!acct || acct.owner === "") {
-    box.innerHTML = `<div class="panel"><h3>Start your business</h3><p class="sub">You need a company account first. With it you can save your team, pay everyone at once and post jobs.</p><button class="btn" onclick="ptTab('bank')">${acct ? "Claim it in the Bank tab" : "Open one in the Bank tab"}</button></div>`; return;
+  const open = bzCos.filter((c) => !c.lock); acct = open.find((c) => c.id === bzAt) || open.find((c) => c.id === BK) || open[0]; bzAt = acct ? acct.id : "";
+  if (!acct) {
+    box.innerHTML = bzCos.length ? `<div class="panel"><h3>Business</h3><p class="sub">Your company account is linked to a different browser or was reset. Ask staff to unlink it, then claim it in the Bank tab.</p><button class="btn" onclick="ptTab('bank')">Go to the Bank tab</button></div>`
+      : `<div class="panel"><h3>Start your business</h3><p class="sub">You need a company account first. With it you can save your team, pay everyone at once and post jobs.</p><button class="btn" onclick="ptTab('bank')">Open one in the Bank tab</button></div>`; return;
   }
   try {
     const [t, b, a] = await Promise.all([bzTeamRef().get(), bzRef().get(), bzRef().collection("apps").where("status", "==", "pending").limit(30).get()]);
@@ -38,7 +40,8 @@ async function business() {
 function bzDraw() {
   const { acct, team, page, apps, run } = BZ, jobs = bzJobs(page);
   if (jobs.length < BZ_JOBS) jobs.push({ t: "", p: "", d: "" });           // one empty row for the next job
-  pv().innerHTML = `<div id="bz"><div class="kpis"><div class="kpi"><div class="lbl">Company</div><div class="big" style="font-size:1.4em">${esc(acct.name)}</div><div class="mu">${esc(bzCo())}</div></div>
+  const open = bzCos.filter((c) => !c.lock);
+  pv().innerHTML = `<div id="bz">${open.length > 1 ? `<p class="bz_co">${open.map((c) => bzBtn("company", esc(c.name), c.id === bzAt ? "" : "s", c.id)).join(" ")}</p>` : ""}<div class="kpis"><div class="kpi"><div class="lbl">Company</div><div class="big" style="font-size:1.4em">${esc(acct.name)}</div><div class="mu">${esc(bzCo())}</div></div>
     <div class="kpi"><div class="lbl">Balance</div><div class="big">${SB(acct.bank)}</div><div class="mu">in the company account</div></div>
     <div class="kpi"><div class="lbl">Team</div><div class="big">${team.length}</div><div class="mu">${apps.length ? apps.length + " new application" + (apps.length > 1 ? "s" : "") : "no new applications"}</div></div></div>
   ${run ? `<div class="panel alert"><h3>A payday was not finished</h3><p class="sub">It stopped partway. Finishing it only pays the people who have not been paid yet.</p>${bzBtn("resume", "Finish payday")} ${bzBtn("dropRun", "Cancel the rest", "s")}</div>` : ""}
@@ -51,7 +54,8 @@ function bzDraw() {
    <label class="bz_t"><input type="checkbox" id="bz_h" ${page && page.hiring ? "checked" : ""}> We are hiring</label>
    <label>About the company</label><textarea id="bz_ab" maxlength="600" rows="3" placeholder="What do you do, and when are you active?">${esc(page && page.about || "")}</textarea>
    ${jobs.map((j) => `<div class="row bz_j"><div><label>Job</label><input maxlength="40" value="${esc(j.t)}" placeholder="e.g. Tow truck driver"></div><div><label>Pay</label><input maxlength="40" value="${esc(j.p)}" placeholder="e.g. 500 SB per session"></div><div class="bz_w"><label>What they do</label><input maxlength="200" value="${esc(j.d)}"></div></div>`).join("")}
-   <p class="mu">Saving gives you an empty row for another job, up to ${BZ_JOBS}. To remove a job, clear its name.</p><p>${bzBtn("page", "Save hiring page")}</p></div></div>`;
+   <p class="mu">Saving gives you an empty row for another job, up to ${BZ_JOBS}. To remove a job, clear its name.</p><p>${bzBtn("page", "Save hiring page")}</p></div>
+  ${bzCos.length < CO_MAX ? `<div class="panel">${coForm(bzCos.length)}</div>` : ""}</div>`;
   bzSum();
 }
 // what is on screen now, so typed changes are never lost
@@ -100,6 +104,7 @@ async function bzRun() {
 }
 
 const BZACT = {
+  async company(id) { if (id === bzAt || !bzCos.some((c) => c.id === id && !c.lock)) return; bzAt = id; await business(); },
   async add() {
     const id = $("#bz_id").value.replace(/\D/g, ""), name = bzCut($("#bz_n").value, 40), w = $("#bz_w").value.trim(), pay = amt(w);
     if (!bzPersonal(id)) return say("Enter their Discord user ID (right-click the user, Copy User ID)");
@@ -179,14 +184,14 @@ async function jobBoard() {
   const box = pv(), mine = () => PT_TAB === "jobs" && document.body.contains(box); box.innerHTML = LOADER(1);
   try {
     await authed();
-    if (!JB || Date.now() - jbAt > 12e4) { JB = (await db.collection("businesses").where("hiring", "==", true).limit(40).get()).docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => /^c_\d{15,25}$/.test(x.id) && bzJobs(x).length).sort((a, b) => (b.updated || 0) - (a.updated || 0)); jbAt = Date.now(); }
+    if (!JB || Date.now() - jbAt > 12e4) { JB = (await db.collection("businesses").where("hiring", "==", true).limit(40).get()).docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => /^c_\d{15,25}(_[2-5])?$/.test(x.id) && bzJobs(x).length).sort((a, b) => (b.updated || 0) - (a.updated || 0)); jbAt = Date.now(); }
   } catch (e) { if (mine()) box.innerHTML = `<div class="panel alert"><h3>Jobs could not be loaded</h3><p class="sub" style="margin:0">${esc(bzErr(e))}</p></div>`; return; }
   if (mine()) jbDraw();
 }
 function jbDraw() {
   const st = { pending: ["Waiting for an answer", ""], accepted: ["You got the job", "g"], declined: ["Not this time", "r"] };
   pv().innerHTML = `<div id="jb">${JB.length ? JB.map((x) => {
-    const own = x.id === bzCo(), a = x.app, again = !a || a.status !== "pending" && Date.now() - (a.created || 0) > 864e5, s = a && st[a.status];
+    const own = coIds(S.user.id).includes(x.id), a = x.app, again = !a || a.status !== "pending" && Date.now() - (a.created || 0) > 864e5, s = a && st[a.status];
     return `<div class="panel"><h3>${esc(bzCut(x.name, 40))}</h3>${x.about ? `<p class="sub">${esc(String(x.about).slice(0, 600))}</p>` : ""}<table class="tbl"><tr><th>Job</th><th>Pay</th><th>What you do</th></tr>${bzJobs(x).map((j) => `<tr><td><b>${esc(j.t)}</b></td><td>${esc(j.p || "Ask them")}</td><td>${esc(j.d)}</td></tr>`).join("")}</table>
      ${own ? '<p class="mu">This is your company.</p>' : !x.show ? `<p>${bzBtn("open", "Apply", "", x.id)}</p>` : `${s ? `<p><span class="tag ${s[1]}">${s[0]}</span>${a.status !== "pending" && !again ? ' <span class="mu">You can apply again a day after your last application.</span>' : ""}</p>` : ""}${again ? `<form data-c="${esc(x.id)}" onsubmit="return false"><label>Job</label><select>${bzJobs(x).map((j) => `<option>${esc(j.t)}</option>`).join("")}</select><label>About you *</label><textarea maxlength="400" rows="3" placeholder="Why do you want the job, and when are you usually on?"></textarea><p>${bzBtn("apply", "Send application", "", x.id)}</p></form>` : ""}`}
      ${S.staff && !own ? `<p>${bzBtn("takedown", "Staff: remove listing", "s", x.id)}</p>` : ""}</div>`;
@@ -194,7 +199,7 @@ function jbDraw() {
 }
 (function () {
   const e = document.createElement("style");
-  e.textContent = `#bz input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#e11d2e;vertical-align:middle}#bz .tbl input:not([type=checkbox]){margin:0;min-width:7em}#bz h4{margin:22px 0 8px}#bz .bz_f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 0}#bz .bz_f b{margin-right:auto}
+  e.textContent = `#bz input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#e11d2e;vertical-align:middle}#bz .tbl input:not([type=checkbox]){margin:0;min-width:7em}#bz .bz_co{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}#bz h4{margin:22px 0 8px}#bz .bz_f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 0}#bz .bz_f b{margin-right:auto}
 #bz .bz_t{display:flex;gap:9px;align-items:center;font-weight:600;margin-bottom:12px;cursor:pointer}#bz td,#jb td{overflow-wrap:anywhere}#bz .btn,#jb .btn{overflow-wrap:normal;white-space:nowrap}#bz .bz_w{grid-column:1/-1}#bz .bz_j{border-top:1px solid #243f7a;padding-top:12px;margin-top:6px}#bz textarea,#jb textarea,#jb select{width:100%}
 @media(max-width:700px){#bz .tbl,#bz .tbl tbody,#bz .tbl tr,#bz .tbl td{display:block}#bz .tbl tr{border-bottom:1px solid #243f7a;padding:10px 0}#bz .tbl td{border:0;padding:4px 0;text-align:left!important}#bz .tbl th{display:none}#bz .tbl tr:first-child:has(#bz_all){border:0;padding:0}}`;
   document.head.appendChild(e);

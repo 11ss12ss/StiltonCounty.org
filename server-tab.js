@@ -73,12 +73,11 @@
   .dsv-card h3{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--dsv-dim)}
   .dsv-state{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
   .dsv-dot{width:12px;height:12px;border-radius:50%;background:#6b7280;flex:none}
-  .dsv-dot.running{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:dsv-pulse 2s infinite}
-  .dsv-dot.starting,.dsv-dot.stopping{background:#eab308;animation:dsv-pulse 1s infinite}
+  .dsv-dot.running{background:#22c55e}
+  .dsv-dot.starting,.dsv-dot.stopping{background:#eab308}
   .dsv-dot.frozen{background:#f97316}
   .dsv-dot.offline{background:#ef4444}
   .dsv-dot.agent-offline{background:#6b7280}
-  @keyframes dsv-pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
   .dsv-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:14px}
   .dsv-kv span:nth-child(odd){color:var(--dsv-dim)}
   .dsv-btns{display:flex;gap:8px;flex-wrap:wrap}
