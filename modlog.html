@@ -135,10 +135,10 @@ async function lift(e){
 }
 function access(){
   const pin=el("input",{type:"password",id:"apin",autocomplete:"off"});
-  const N={read:"Can read",host:"Host: adds bans",staff:"Staff"};
+  const N={read:"Can read",host:"Host: adds bans",staff:"Staff",bot:"Discord bot"};
   const need=(b,f)=>busy(b,async()=>{if(!pin.value.trim())return say("Type the Staff PIN first.");await f();await load()});
-  const req=data.req.map(r=>{const ok=el("button",{className:"sm go",on:()=>need(ok,async()=>{await approve(r.id,r.kind==="host"?"host":"read",r.name,r.discord,pin.value.trim());await db.collection("modRequests").doc(r.id).delete()})},"Approve"),no=el("button",{className:"sm",on:()=>busy(no,async()=>{await db.collection("modRequests").doc(r.id).delete();await load()})},"Decline");
-    return el("tr",{},el("td",{},r.name+(r.discord?" ("+r.discord+")":"")),el("td",{},r.kind==="host"?"Host: their kicks and bans count everywhere":"Read the log"),el("td",{className:"n"},when(r.at)),el("td",{className:"n"},ok," ",no))});
+  const req=data.req.map(r=>{const ok=el("button",{className:"sm go",on:()=>need(ok,async()=>{await approve(r.id,["host","bot"].includes(r.kind)?r.kind:"read",r.name,r.discord,pin.value.trim());await db.collection("modRequests").doc(r.id).delete()})},"Approve"),no=el("button",{className:"sm",on:()=>busy(no,async()=>{await db.collection("modRequests").doc(r.id).delete();await load()})},"Decline");
+    return el("tr",{},el("td",{},r.name+(r.discord?" ("+r.discord+")":"")),el("td",{},r.kind==="host"?"Host: their kicks and bans count everywhere":r.kind==="bot"?"Discord bot: adds warnings and bans to the website. Only approve this right after you installed the bot add-on.":"Read the log"),el("td",{className:"n"},when(r.at)),el("td",{className:"n"},ok," ",no))});
   const acc=data.acc.map(a=>{const x=el("button",{className:"sm",disabled:a.id===uid,on:()=>confirm("Remove access for "+a.name+"?")&&busy(x,async()=>{await db.collection("modAccess").doc(a.id).delete();await load()})},a.id===uid?"You":"Remove");
     return el("tr",{},el("td",{},a.name+(a.discord?" ("+a.discord+")":"")),el("td",{},N[a.role]||a.role),el("td",{className:"n"},when(a.at)),el("td",{className:"n"},x))});
   const T=(h,r,none)=>r.length?el("div",{className:"wrap"},el("table",{},el("thead",{},el("tr",{},...h.map(x=>el("th",{},x)))),el("tbody",{},...r))):el("p",{className:"mu"},none);
