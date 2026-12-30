@@ -41,7 +41,7 @@ function bzDraw() {
   const { acct, team, page, apps, run } = BZ, jobs = bzJobs(page);
   if (jobs.length < BZ_JOBS) jobs.push({ t: "", p: "", d: "" });           // one empty row for the next job
   const open = bzCos.filter((c) => !c.lock);
-  pv().innerHTML = `<div id="bz">${open.length > 1 ? `<p class="bz_co">${open.map((c) => bzBtn("company", esc(c.name), c.id === bzAt ? "" : "s", c.id)).join(" ")}</p>` : ""}<div class="kpis"><div class="kpi"><div class="lbl">Company</div><div class="big" style="font-size:1.4em">${esc(acct.name)}</div><div class="mu">${esc(bzCo())}</div></div>
+  pv().innerHTML = `<div id="bz">${open.length > 1 ? `<p class="bz_co">${open.map((c) => bzBtn("company", esc(c.name), c.id === bzAt ? "" : "s", c.id)).join(" ")}</p>` : ""}${frozenNote(acct)}<div class="kpis"><div class="kpi"><div class="lbl">Company</div><div class="big" style="font-size:1.4em">${esc(acct.name)}</div><div class="mu">${esc(bzCo())}</div></div>
     <div class="kpi"><div class="lbl">Balance</div><div class="big">${SB(acct.bank)}</div><div class="mu">in the company account</div></div>
     <div class="kpi"><div class="lbl">Team</div><div class="big">${team.length}</div><div class="mu">${apps.length ? apps.length + " new application" + (apps.length > 1 ? "s" : "") : "no new applications"}</div></div></div>
   ${run ? `<div class="panel alert"><h3>A payday was not finished</h3><p class="sub">It stopped partway. Finishing it only pays the people who have not been paid yet.</p>${bzBtn("resume", "Finish payday")} ${bzBtn("dropRun", "Cancel the rest", "s")}</div>` : ""}
