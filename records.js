@@ -79,9 +79,14 @@ async function myWarnings() {                                        // your own
   try { await authed(); const d = await db.collection("warnings").doc(S.user.id).get(); MYW = d.exists ? d.data() : null; } catch (e) { MYW = null; }
   return MYW;
 }
-async function warnNotice() {                                        // once per visit
-  try { if (sessionStorage.getItem("ros_wn") === S.user.id) return; sessionStorage.setItem("ros_wn", S.user.id); } catch (e) {}
-  const d = await myWarnings(), l = d ? wnOn(d).filter((x) => x.at > (d.seen || 0)) : []; if (!l.length || $("#wnbox")) return;
+let wnStop = null;
+async function warnNotice() {                                        // listens while the site is open, so a new warning pops up right away
+  if (!S.user || wnStop) return;
+  try { await authed(); } catch (e) { return; }
+  wnStop = db.collection("warnings").doc(S.user.id).onSnapshot((d) => { MYW = d.exists ? d.data() : null; warnPop(); }, () => { wnStop = null; });   // refused = no bank account in this browser
+}
+function warnPop() {
+  const d = MYW, l = d ? wnOn(d).filter((x) => x.at > (d.seen || 0)) : []; if ($("#wnbox")) $("#wnbox").remove(); if (!l.length || BANNED) return;
   document.body.insertAdjacentHTML("beforeend", `<div id="wnbox" role="dialog" aria-modal="true" aria-labelledby="wn_h"><div class="card"><h2 id="wn_h">${l.length > 1 ? "You have " + l.length + " new warnings" : "You have a new warning"}</h2>${wnList({ items: Object.fromEntries(l.map((x) => [x.id, x])) })}<p class="mu">More warnings can lead to a ban. If you think this is a mistake, contact the staff team on Discord.</p><button class="btn" type="button" data-rc="seen">I understand</button></div></div>`);
   $("#wnbox .btn").focus();
 }
@@ -225,7 +230,7 @@ const RCACT = {
     await staffWrite("wn_" + id, (b) => b.set(db.collection("warnings").doc(id), { updated: Date.now(), items: { [k]: { on: false } } }, { merge: true }));
     say("Warning removed."); WN = null; if ($("#rc_w")) await warnLoad(true); else await warnLookup(id);
   },
-  async seen() { $("#wnbox").remove(); try { await db.collection("warnings").doc(S.user.id).update({ seen: Date.now() }); } catch (e) { console.warn("warning not marked as seen", e); } },
+  async seen() { $("#wnbox").remove(); try { await db.collection("warnings").doc(S.user.id).update({ seen: Math.max(Date.now(), ...wnOn(MYW).map((x) => x.at)) }); } catch (e) { console.warn("warning not marked as seen", e); } },
   async licload(id) {
     id = rcId(id || $("#lc_id").value); if (!id) return say("Enter their Discord user ID"); $("#lc_id").value = id;
     const d = await db.collection("licenses").doc(id).get(), r = d.exists ? d.data() : null; let name = r && r.name || "";
