@@ -12,13 +12,22 @@ const rcFail = (e) => say(e && e.message || fe(e));
 
 // ---- bans ----
 const banOn = (b) => !!b && (!b.until || b.until > Date.now());
-let rcBansAt = 0, rcBansOk = true;
-async function bansLoad() {                                          // kept for two minutes, so switching tabs does not read the whole list again
-  if (window.__bans && Date.now() - rcBansAt < 12e4) return window.__bans;
-  await authed(); rcBansOk = true;
-  try { window.__bans = (await db.collection("bans").get()).docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.created || 0) - (a.created || 0)); rcBansAt = Date.now(); }
-  catch (e) { if (!e || e.code !== "permission-denied") throw e; rcBansOk = false; return []; }
-  return window.__bans;
+let rcBansStop = null, rcBansOk = true;
+// One listener for as long as the page is open: the list is read once, after that only changes are.
+async function bansLoad() {
+  if (rcBansStop && window.__bans) return window.__bans;
+  await authed(); rcBansOk = true; if (rcBansStop) rcBansStop();
+  return new Promise((done, fail) => {
+    let first = true;
+    rcBansStop = db.collection("bans").onSnapshot((q) => {
+      window.__bans = q.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.created || 0) - (a.created || 0));
+      if (first) { first = false; done(window.__bans); } else bansLive();
+    }, (e) => { rcBansStop = null; window.__bans = null; if (!first) return; first = false; if (e && e.code === "permission-denied") { rcBansOk = false; done([]); } else fail(e); });
+  });
+}
+function bansLive() {
+  const n = window.__bans.filter(banOn).length, b = document.querySelector(`.st-tabs [onclick="dashTab('bans')"] b`); if (b) b.textContent = n;
+  if ($("#rc_bans")) { $("#rc_bans").innerHTML = bansTable(window.__bans); $("#rc_bn").textContent = `Bans (${n})`; }
 }
 const rcAllow = (what) => `<div class="panel"><h3>Allow this browser</h3><p class="sub">${what} can only be read on browsers that staff have approved. Enter the staff PIN at the top right, then press the button. You do this once per browser.</p>${rcBtn("allow", "Allow this browser")}</div>`;
 
@@ -41,7 +50,7 @@ function bansPanel(list) {
     <label>Reason * (they will see this)</label><input id="b_reason" maxlength="200" list="rc_why">${rcWhy}
     <label class="rc_c"><input id="b_fp" type="checkbox" checked><span>Also block matching hardware <span class="mu">(stronger, but can catch someone with an identical device)</span></span></label>
     <p>${rcBtn("ban", "Ban")}</p></div>
-   ${rcBansOk ? `<div class="panel"><div class="hl"><h3>Bans (${on.length})</h3><input id="rc_q" placeholder="Search name, ID or reason" aria-label="Search bans"></div><p class="sub">${old ? old + " ended ban" + (old > 1 ? "s are" : " is") + " listed too." : "Bans marked Discord were made in the Discord server and end when the person is unbanned there."}</p>
+   ${rcBansOk ? `<div class="panel"><div class="hl"><h3 id="rc_bn">Bans (${on.length})</h3><input id="rc_q" placeholder="Search name, ID or reason" aria-label="Search bans"></div><p class="sub">${old ? old + " ended ban" + (old > 1 ? "s are" : " is") + " listed too." : "Bans marked Discord were made in the Discord server and end when the person is unbanned there."}</p>
     <div id="rc_bans">${bansTable(list)}</div></div>` : rcAllow("The ban list")}`;
 }
 let rcAll = false;
@@ -53,19 +62,21 @@ function bansTable(list) {
 // ---- warnings ----
 const wnItems = (d) => Object.entries(d && d.items || {}).map(([id, x]) => ({ id, ...x })).filter((x) => x && x.at).sort((a, b) => b.at - a.at);
 const wnOn = (d) => wnItems(d).filter((x) => x.on !== false);
-let WN = null, wnAt = 0;
+let WN = null, wnLive = null;
 function warnPanel() {
-  return `<div class="panel"><h3>Warn someone</h3><p class="sub">They see the warning the next time they open the site. Three or more active warnings are marked, so you can decide what happens next.</p>
+  return `<div class="panel"><h3>Warn someone</h3><p class="sub">They see it right away if the site is open, or the next time they open it. Three or more active warnings are marked, so you can decide what happens next.</p>
     <div class="row"><div><label>Discord user ID *</label><input id="w_id" placeholder="e.g. 123456789012345678" inputmode="numeric"></div><div><label>Name</label><input id="w_name" maxlength="80"></div></div>
     <label>Reason * (they will see this)</label><input id="w_r" maxlength="200" list="rc_why">${rcWhy}<p>${rcBtn("warn", "Give warning")}</p></div><div id="rc_w">${LOADER()}</div>`;
 }
-async function warnLoad(force) {
+async function warnLoad() {                                           // also one listener, so new warnings appear by themselves
+  if (!$("#rc_w")) return;
+  if (wnLive && WN) return warnDraw();
+  const bad = (e) => { wnLive = null; WN = null; const b = $("#rc_w"); if (b) b.innerHTML = e && e.code === "permission-denied" ? rcAllow("Warnings") : `<div class="panel"><p class="mu">${esc(fe(e))}</p></div>`; };
+  try { await authed(); if (wnLive) wnLive(); wnLive = db.collection("warnings").orderBy("updated", "desc").limit(50).onSnapshot((q) => { WN = q.docs.map((d) => ({ id: d.id, ...d.data() })); warnDraw(); }, bad); } catch (e) { bad(e); }
+}
+function warnDraw() {
   const box = $("#rc_w"); if (!box) return;
-  try {
-    if (force || !WN || Date.now() - wnAt > 12e4) { await authed(); WN = (await db.collection("warnings").orderBy("updated", "desc").limit(50).get()).docs.map((d) => ({ id: d.id, ...d.data() })); wnAt = Date.now(); }
-    if (!document.body.contains(box)) return;
-    box.innerHTML = `<div class="panel"><h3>Recent warnings</h3><p class="sub">The 50 people warned most recently. Use Lookup for anyone else.</p><table class="tbl"><tr><th>User</th><th>Active</th><th>Warnings</th></tr>${WN.map((d) => { const n = wnOn(d).length; return `<tr><td><b>${esc(d.name || "Unknown name")}</b><br><span class="mu">${esc(d.id)}</span></td><td><span class="tag ${n > 2 ? "r" : n ? "a" : "g"}">${n}</span></td><td>${wnList(d, true)}</td></tr>`; }).join("") || '<tr><td class="mu" colspan="3">Nobody has been warned.</td></tr>'}</table></div>`;
-  } catch (e) { if (document.body.contains(box)) box.innerHTML = e && e.code === "permission-denied" ? rcAllow("Warnings") : `<div class="panel"><p class="mu">${esc(fe(e))}</p></div>`; }
+  box.innerHTML = `<div class="panel"><h3>Recent warnings</h3><p class="sub">The 50 people warned most recently. This list updates by itself. Use Lookup for anyone else.</p><table class="tbl"><tr><th>User</th><th>Active</th><th>Warnings</th></tr>${WN.map((d) => { const n = wnOn(d).length; return `<tr><td><b>${esc(d.name || "Unknown name")}</b><br><span class="mu">${esc(d.id)}</span></td><td><span class="tag ${n > 2 ? "r" : n ? "a" : "g"}">${n}</span></td><td>${wnList(d, true)}</td></tr>`; }).join("") || '<tr><td class="mu" colspan="3">Nobody has been warned.</td></tr>'}</table></div>`;
 }
 const wnList = (d, staff) => `<ul class="wn">${wnItems(d).map((x) => `<li class="${x.on === false ? "off" : ""}"><div><b>${esc(x.r || "No reason given")}</b><br><span class="mu">${esc(rcDate(x.at))}${staff && x.by ? " by " + esc(x.by) : ""}${x.src === "discord" ? ", from Discord" : ""}${x.on === false ? ", removed" : ""}</span></div>${staff && x.on !== false ? rcBtn("unwarn", "Remove", "s", d.id + ":" + x.id) : ""}</li>`).join("")}</ul>`;
 async function warnLookup(id) {                                      // inside the staff Lookup page
@@ -195,7 +206,7 @@ const RCACT = {
   },
   async vhedit(p) { const v = VH.find((x) => x.plate === p); $("#vh_p").value = v.plate; $("#vh_v").value = v.vehicle; $("#vh_o").value = v.owner; $("#vh_d").value = v.owner_id; $("#vh_p").scrollIntoView({ block: "center" }); },
   async vhdel(p) { if (!confirm("Remove " + p + " from the website's registry?")) return; await staffWrite("vh_all", (b) => b.delete(db.collection("vehicles").doc(p))); await vhShow(true); say("Removed."); },
-  async allow() { const u = await authed(); await staffWrite("ma_" + u.uid, (b) => b.set(db.collection("modAccess").doc(u.uid), { role: "staff", name: rcCut(S.user.name, 80), discord: S.user.id, at: Date.now() })); rcBansAt = 0; WN = null; say("This browser can now read staff records."); await mod(); },
+  async allow() { const u = await authed(); await staffWrite("ma_" + u.uid, (b) => b.set(db.collection("modAccess").doc(u.uid), { role: "staff", name: rcCut(S.user.name, 80), discord: S.user.id, at: Date.now() })); say("This browser can now read staff records."); await mod(); },
   async ban() {
     const id = rcId($("#b_id").value), reason = rcCut($("#b_reason").value, 200), days = Number($("#b_len").value) || 0;
     if (!id) return say("Enter their Discord user ID (right-click the user, Copy User ID)");
@@ -206,12 +217,12 @@ const RCACT = {
     try { const d = await db.collection("devices").doc(id).get(); if (d.exists) { name = String(d.data().name || ""); ids = (d.data().ids || []).filter((x) => $("#b_fp").checked || !String(x).startsWith("f:")).slice(0, 20); } } catch (e) {}
     const now = Date.now();
     await staffWrite("u_" + id, (b) => b.set(db.collection("bans").doc("u_" + id), { type: "user", user_id: id, name: name.slice(0, 80), reason, by: S.user.id, by_name: S.user.name.slice(0, 80), created: now, until: days ? now + days * rcDay : 0, devices: ids }));
-    rcBansAt = 0; say(`Banned. ${ids.length} known device${ids.length === 1 ? "" : "s"} also blocked.`); await mod();
+    say(`Banned. ${ids.length} known device${ids.length === 1 ? "" : "s"} also blocked.`); await mod();
   },
   async unban(id) {
     const b = (window.__bans || []).find((x) => x.user_id === id);
     if (!confirm("Unban " + (b && b.name || id) + " on the website?" + (b && b.src === "discord" ? "\n\nThis ban came from Discord. They stay banned there until someone unbans them in Discord." : ""))) return;
-    await staffWrite("u_" + id, (t) => t.delete(db.collection("bans").doc("u_" + id))); rcBansAt = 0; say("Unbanned."); await mod();
+    await staffWrite("u_" + id, (t) => t.delete(db.collection("bans").doc("u_" + id))); say("Unbanned."); await mod();
   },
   async allbans() { rcAll = true; $("#rc_bans").innerHTML = bansTable(window.__bans || []); },
   async warn() {
@@ -223,12 +234,12 @@ const RCACT = {
     if (!name) try { const d = await db.collection("devices").doc(id).get(); if (d.exists) name = rcCut(d.data().name, 80); } catch (e) {}
     const now = Date.now(), k = "s" + newId("warnings");
     await staffWrite("wn_" + id, (b) => b.set(db.collection("warnings").doc(id), { name, updated: now, items: { [k]: { r, by: rcCut(S.user.name, 80), at: now, src: "site", on: true } } }, { merge: true }));
-    say("Warning given."); $("#w_id").value = $("#w_name").value = $("#w_r").value = ""; await warnLoad(true);
+    say("Warning given."); $("#w_id").value = $("#w_name").value = $("#w_r").value = "";
   },
   async unwarn(a) {
     const [id, k] = a.split(":"); if (!confirm("Remove this warning? It stays in their history, marked as removed.")) return;
     await staffWrite("wn_" + id, (b) => b.set(db.collection("warnings").doc(id), { updated: Date.now(), items: { [k]: { on: false } } }, { merge: true }));
-    say("Warning removed."); WN = null; if ($("#rc_w")) await warnLoad(true); else await warnLookup(id);
+    say("Warning removed."); if (!$("#rc_w")) await warnLookup(id);
   },
   async seen() { $("#wnbox").remove(); try { await db.collection("warnings").doc(S.user.id).update({ seen: Math.max(Date.now(), ...wnOn(MYW).map((x) => x.at)) }); } catch (e) { console.warn("warning not marked as seen", e); } },
   async licload(id) {
