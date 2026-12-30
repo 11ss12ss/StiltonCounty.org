@@ -1,6 +1,7 @@
 /* Records: ban notice and ban list, warnings, and driver licenses. Loaded before app.js, so everything here only runs when called.
    bans/u_<Discord ID>: {.., until (0 = permanent), src "discord" when it came from the Discord server}
    warnings/<Discord ID>: {name, updated, seen, items: {<id>: {r, by, at, src, on}}}
+   vehicles/<plate>: the vehicle registry, imported by staff
    licenses/<Discord ID>: {status "active" | "inactive", kind "suspended" | "revoked", until, cls, flags ["hr"], note, hist} */
 const rcDay = 864e5, rcId = (t) => { t = String(t || "").replace(/\D/g, ""); return /^\d{15,25}$/.test(t) ? t : ""; };
 const rcDate = (t) => new Date(t || 0).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
@@ -100,7 +101,7 @@ function licCard(r, id, name) {
 }
 const licPortal = (r) => { const i = licInfo(r); return `${licCard(r, S.user.id, S.user.name)}
   ${i.hr ? '<div class="panel"><h3>You are a high risk driver</h3><p class="sub" style="margin:0">Your vehicle must show the High Risk Driver plate. Police see this on your record. Only staff can remove it.</p></div>' : ""}
-  <div class="panel"><h3>${i.ok ? "You are allowed to drive" : "You are not allowed to drive"}</h3><p class="sub" style="margin:0">${i.ok ? "Everyone starts with an active license. Staff manage licenses and can suspend or revoke them." : i.until ? "Your license comes back by itself when the suspension ends." : "Staff must restore your license before you can drive again. If you think this is a mistake, contact them on Discord."}</p></div>${licHist(i)}`; };
+  <div class="panel"><h3>${i.ok ? "You are allowed to drive" : "You are not allowed to drive"}</h3><p class="sub" style="margin:0">${i.ok ? "Everyone starts with an active license. Staff manage licenses and can suspend or revoke them." : i.until ? "Your license comes back by itself when the suspension ends." : "Staff must restore your license before you can drive again. If you think this is a mistake, contact them on Discord."}</p></div><div id="my_vh"></div>${licHist(i)}`; };
 let LC = [];
 function licPanel(list) {
   LC = list;
@@ -119,7 +120,76 @@ function licForm() {
 }
 const licLen = () => { const w = $("#lc_lw"); if (w) w.style.display = $("#lc_st").value === "suspended" ? "" : "none"; };
 
+// ---- vehicles: vehicles/<plate> {owner, owner_id, vehicle, old, status, posted, updated}. Staff bring the registry in as a CSV file. ----
+const VH_KEYS = { "new plate": "plate", status: "status", owner: "owner", vehicle: "vehicle", "old plate": "old", posted: "posted" };      // notes and prices stay in the sheet
+const vhPlate = (t) => String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12), vhOk = (p) => /^[A-Z0-9]{2,12}$/.test(p);
+let VH = null, vhAt = 0, vhNew = null;
+function csvRows(t) {
+  const out = [[]]; let c = "", q = false; t = t.replace(/^\uFEFF/, "");
+  for (let i = 0; i < t.length; i++) { const x = t[i];
+    if (q) { if (x === '"') { if (t[i + 1] === '"') { c += x; i++; } else q = false; } else c += x; }
+    else if (x === '"') q = true; else if (x === ",") { out[out.length - 1].push(c); c = ""; } else if (x === "\n") { out[out.length - 1].push(c.replace(/\r$/, "")); c = ""; out.push([]); } else c += x; }
+  out[out.length - 1].push(c); return out.filter((r) => r.some((x) => x.trim()));
+}
+function vhParse(text) {
+  const [head, ...rows] = csvRows(text), col = (head || []).map((h) => VH_KEYS[h.trim().toLowerCase()]), seen = new Set(), list = []; let skipped = 0;
+  if (!["plate", "owner", "vehicle"].every((k) => col.includes(k))) throw new Error("This file needs the columns New Plate, Owner and Vehicle. In Google Sheets use File, Download, Comma-separated values.");
+  for (const r of rows) { const v = {}; col.forEach((k, i) => { if (k) v[k] = rcCut(r[i], 80); }); v.plate = vhPlate(v.plate);
+    if (!vhOk(v.plate) || /^denied$/i.test(v.status || "") || seen.has(v.plate)) { skipped++; continue; } seen.add(v.plate); list.push(v); }
+  return { list, skipped };
+}
+const vhDoc = (v) => ({ owner: rcCut(v.owner, 80), owner_id: v.owner_id || "", vehicle: rcCut(v.vehicle, 80), old: /^none$/i.test(v.old || "") ? "" : rcCut(v.old, 30), status: /^waiting$/i.test(v.status || "") ? "waiting" : "registered", posted: rcCut(v.posted, 20), updated: Date.now() });
+const vhTag = (v) => v.status === "waiting" ? '<span class="tag a">Not approved yet</span>' : '<span class="tag g">Registered</span>';
+async function vhLoad(force) { if (force || !VH || Date.now() - vhAt > 6e5) { await authed(); VH = (await db.collection("vehicles").get()).docs.map((d) => ({ plate: d.id, ...d.data() })).sort((a, b) => a.plate.localeCompare(b.plate, "en", { numeric: true })); vhAt = Date.now(); } return VH; }
+async function vhOf(id, name) {                                      // by Discord ID, or by the name in the registry while no ID is set
+  const c = db.collection("vehicles"), [a, b] = await Promise.all([c.where("owner_id", "==", id).limit(30).get(), name ? c.where("owner", "==", name).limit(30).get() : { docs: [] }]);
+  return [...a.docs, ...b.docs.filter((d) => !d.data().owner_id)].map((d) => ({ plate: d.id, ...d.data() }));
+}
+const vhMine = (l) => l.length ? `<div class="panel"><h3>Vehicles (${l.length})</h3><table class="tbl"><tr><th>Plate</th><th>Vehicle</th><th>Status</th></tr>${l.map((v) => `<tr><td><b>${esc(v.plate)}</b></td><td>${esc(v.vehicle)}</td><td>${vhTag(v)}</td></tr>`).join("")}</table></div>` : "";
+async function vhInto(sel, id, name) { try { const l = await vhOf(id, name), b = $(sel); if (b) b.innerHTML = vhMine(l); } catch (e) { console.warn("vehicles", e); } }
+async function vhPerson(id, name) { if (!name) try { const d = await db.collection("devices").doc(id).get(); name = d.exists ? d.data().name : ""; } catch (e) {} await vhInto("#er_vh", id, name); }
+function vhPanel() {
+  return `<div class="panel"><h3>Import the registry</h3><p class="sub">In Google Sheets choose File, Download, Comma-separated values, then pick that file here. Notes, prices and denied vehicles are not copied. Import again whenever the sheet changes.</p>
+    <input id="vh_f" type="file" accept=".csv,text/csv" aria-label="Registry CSV file"><div id="vh_i"></div></div>
+   <div class="panel"><h3>Add or change a vehicle</h3><div class="row"><div><label>Plate *</label><input id="vh_p" maxlength="12" placeholder="e.g. SC0128"></div><div><label>Vehicle *</label><input id="vh_v" maxlength="80" placeholder="e.g. 2015 Honda Civic"></div><div><label>Owner name *</label><input id="vh_o" maxlength="80"></div><div><label>Owner Discord ID</label><input id="vh_d" inputmode="numeric"></div></div>
+    <label class="rc_c"><input id="vh_all" type="checkbox"><span>Use this Discord ID for all vehicles of this owner</span></label><p>${rcBtn("vhsave", "Save vehicle")}</p></div>
+   <div class="panel"><div class="hl"><h3>Vehicles</h3><input id="vh_q" class="rc_s" placeholder="Search plate, owner or vehicle" aria-label="Search vehicles"></div><div id="vh_l">${LOADER()}</div></div>`;
+}
+function vhTable() {
+  const q = $("#vh_q").value.trim().toLowerCase(), hit = VH.filter((v) => !q || [v.plate, v.owner, v.owner_id, v.vehicle, v.old].some((x) => String(x || "").toLowerCase().includes(q)));
+  $("#vh_l").innerHTML = `<table class="tbl"><tr><th>Plate</th><th>Vehicle</th><th>Owner</th><th>Status</th><th></th></tr>${hit.slice(0, 60).map((v) => `<tr><td><b>${esc(v.plate)}</b>${v.old ? `<br><span class="mu">was ${esc(v.old)}</span>` : ""}</td><td>${esc(v.vehicle)}</td><td>${esc(v.owner)}<br><span class="mu">${esc(v.owner_id || "No Discord ID")}</span></td><td>${vhTag(v)}</td><td style="text-align:right;white-space:nowrap">${rcBtn("vhedit", "Edit", "s", v.plate)} ${rcBtn("vhdel", "Remove", "s", v.plate)}</td></tr>`).join("") || `<tr><td colspan="5" class="mu">${q ? "Nothing matches that search." : "No vehicles yet. Import the registry above."}</td></tr>`}</table>${hit.length > 60 ? `<p class="mu">Showing 60 of ${hit.length}. Search to find the rest.</p>` : ""}`;
+}
+async function vhShow(force) { try { await vhLoad(force); if ($("#vh_l")) vhTable(); } catch (e) { if ($("#vh_l")) $("#vh_l").innerHTML = `<p class="mu">${esc(e && e.code === "permission-denied" ? "Publish the newest database rules first." : fe(e))}</p>`; } }
+async function lookPlate() {                                         // police
+  const typed = rcCut($("#lp_pl").value, 30), p = vhPlate(typed), a = $("#erdata"); if (!vhOk(p)) return say("Enter a plate");
+  a.innerHTML = LOADER();
+  try {
+    await authed(); let l = []; const d = await db.collection("vehicles").doc(p).get();
+    if (d.exists) l = [{ plate: d.id, ...d.data() }]; else l = (await db.collection("vehicles").where("old", "==", typed).limit(5).get()).docs.map((x) => ({ plate: x.id, ...x.data() }));
+    if (!l.length) { a.innerHTML = `<div class="panel alert"><h3>${esc(typed.toUpperCase())} is not registered</h3><p class="sub" style="margin:0">No vehicle has this plate. Check the spelling before you act on it.</p></div>`; return; }
+    const lic = await Promise.all(l.map((v) => v.owner_id ? db.collection("licenses").doc(v.owner_id).get().then((x) => licInfo(x.exists ? x.data() : null)) : null));
+    a.innerHTML = l.map((v, n) => { const i = lic[n]; return `<div class="panel"><h3>${esc(v.plate)}</h3>${v.plate !== p ? `<p class="sub">Found by its old plate. It should show ${esc(v.plate)} now.</p>` : ""}<dl class="vh"><div><dt>Vehicle</dt><dd>${esc(v.vehicle)}</dd></div><div><dt>Owner</dt><dd>${esc(v.owner)}</dd></div><div><dt>Status</dt><dd>${vhTag(v)}</dd></div>${v.old ? `<div><dt>Old plate</dt><dd>${esc(v.old)}</dd></div>` : ""}<div><dt>Owner license</dt><dd>${i ? `<b class="${i.ok ? "good" : "badc"}">${i.label}</b>` : "Unknown, staff have not linked a Discord ID"}</dd></div></dl>${i && i.hr ? licPlate : ""}${v.owner_id ? `<p><button class="btn s" type="button" onclick="showPerson('${safeId(v.owner_id)}','')">Open owner</button></p>` : ""}</div>`; }).join("");
+  } catch (e) { a.innerHTML = `<div class="panel"><p class="mu">${esc(fe(e))}</p></div>`; }
+}
+
 const RCACT = {
+  async vhimport() {
+    const { list } = vhNew, old = new Map((await vhLoad(true)).map((v) => [v.plate, v])), ids = new Map(VH.filter((v) => v.owner_id).map((v) => [v.owner, v.owner_id])), out = list.map((v) => [v.plate, vhDoc({ ...v, owner_id: old.has(v.plate) && old.get(v.plate).owner === v.owner ? old.get(v.plate).owner_id : ids.get(v.owner) || "" })]).filter(([p, d]) => { const o = old.get(p); return !o || ["owner", "owner_id", "vehicle", "old", "status", "posted"].some((k) => o[k] !== d[k]); });
+    if (!out.length) return say("The site already matches this file");
+    for (let i = 0; i < out.length; i += 200) await staffWrite("vh_all", (b) => out.slice(i, i + 200).forEach(([p, d]) => b.set(db.collection("vehicles").doc(p), d)));
+    vhNew = null; $("#vh_i").innerHTML = ""; $("#vh_f").value = ""; await vhShow(true); say(`${out.length} vehicle${out.length > 1 ? "s" : ""} added or updated.`);
+  },
+  async vhsave() {
+    const p = vhPlate($("#vh_p").value), vehicle = rcCut($("#vh_v").value, 80), owner = rcCut($("#vh_o").value, 80), t = $("#vh_d").value.trim(), id = rcId(t);
+    if (!vhOk(p) || !vehicle || !owner) return say("Enter the plate, vehicle and owner"); if (t && !id) return say("That Discord ID is not right");
+    const o = (await vhLoad()).find((v) => v.plate === p), rest = $("#vh_all").checked && id ? VH.filter((v) => v.owner === owner && v.plate !== p && v.owner_id !== id) : [];
+    if (o && !confirm(`${p} already exists (${o.vehicle}, ${o.owner}). Change it?`)) return;
+    const put = (b, v) => { const { plate, ...d } = v; b.set(db.collection("vehicles").doc(plate), { ...vhDoc(d), status: d.status || "registered" }); };
+    await staffWrite("vh_all", (b) => { put(b, { ...(o || {}), plate: p, vehicle, owner, owner_id: id }); rest.forEach((v) => put(b, { ...v, owner_id: id })); });
+    ["p", "v", "o", "d"].forEach((k) => { $("#vh_" + k).value = ""; }); $("#vh_all").checked = false; await vhShow(true); say(`Saved ${p}${rest.length ? " and " + rest.length + " more of " + owner : ""}.`);
+  },
+  async vhedit(p) { const v = VH.find((x) => x.plate === p); $("#vh_p").value = v.plate; $("#vh_v").value = v.vehicle; $("#vh_o").value = v.owner; $("#vh_d").value = v.owner_id; $("#vh_p").scrollIntoView({ block: "center" }); },
+  async vhdel(p) { if (!confirm("Remove " + p + " from the website's registry?")) return; await staffWrite("vh_all", (b) => b.delete(db.collection("vehicles").doc(p))); await vhShow(true); say("Removed."); },
   async allow() { const u = await authed(); await staffWrite("ma_" + u.uid, (b) => b.set(db.collection("modAccess").doc(u.uid), { role: "staff", name: rcCut(S.user.name, 80), discord: S.user.id, at: Date.now() })); rcBansAt = 0; WN = null; say("This browser can now read staff records."); await mod(); },
   async ban() {
     const id = rcId($("#b_id").value), reason = rcCut($("#b_reason").value, 200), days = Number($("#b_len").value) || 0;
@@ -182,12 +252,17 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest && e.target.closest("[data-rc]"); if (!b || rcBusy || !S.user) return; e.preventDefault(); rcBusy = true; b.disabled = true;
   try { await RCACT[b.dataset.rc](b.dataset.arg); } catch (x) { console.error("records", x); rcFail(x); } finally { rcBusy = false; b.disabled = false; }
 });
-document.addEventListener("input", (e) => { if (e.target.id === "rc_q") { rcAll = false; $("#rc_bans").innerHTML = bansTable(window.__bans || []); } if (e.target.id === "lc_st") licLen(); });
+document.addEventListener("change", async (e) => {
+  if (e.target.id !== "vh_f" || !e.target.files[0]) return; const f = e.target.files[0], box = $("#vh_i"); vhNew = null;
+  try { if (f.size > 2e6) throw new Error("That file is too big to be the registry"); vhNew = vhParse(await f.text()); if (!vhNew.list.length) throw new Error("No vehicles with a plate in this file");
+    box.innerHTML = `<p><b>${vhNew.list.length} vehicles found.</b> ${vhNew.skipped ? vhNew.skipped + " denied or without a plate are left out." : ""}</p><p>${rcBtn("vhimport", "Import")}</p>`; } catch (x) { box.innerHTML = `<p class="badc">${esc(x.message)}</p>`; }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "vh_q" && VH) vhTable(); if (e.target.id === "rc_q") { rcAll = false; $("#rc_bans").innerHTML = bansTable(window.__bans || []); } if (e.target.id === "lc_st") licLen(); });
 (function () {
   const e = document.createElement("style");
   e.textContent = `.bn{max-width:680px;margin:clamp(12px,5vh,56px) auto;background:var(--panel);border:1px solid var(--bd);border-radius:12px;overflow:hidden}.bn .bn_h{padding:28px 32px 22px;border-top:4px solid #e11d2e}.bn .bn_h span{color:var(--mu);font-size:.85rem}.bn h2{margin:.25em 0 .35em;font-size:clamp(1.4rem,4vw,1.9rem);text-transform:none;letter-spacing:0}.bn .bn_h p,.bn .bn_f p{margin:0}.bn .bn_f{padding:22px 32px 28px;color:var(--mu)}.bn .bn_f h3{color:var(--tx);margin:0 0 .4em}.bn .bn_f p+p{margin-top:.8em}
 .bn dl{margin:0;border-block:1px solid var(--bd)}.bn dl div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:12px 32px}.bn dl div+div{border-top:1px solid var(--bd)}.bn dt,.lc dt{color:var(--mu)}.bn dd,.lc dd{margin:0;overflow-wrap:anywhere}
-.rc_c{display:flex!important;gap:10px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;margin:14px 0}.rc_c input{width:18px!important;height:18px;margin:2px 0 0;flex:none;accent-color:#e11d2e}#rc_q{max-width:260px}
+.rc_c{display:flex!important;gap:10px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;margin:14px 0}.rc_c input{width:18px!important;height:18px;margin:2px 0 0;flex:none;accent-color:#e11d2e}#rc_q,.rc_s{max-width:280px}#vh_f{padding:10px}.vh{margin:0 0 14px}.vh div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:5px 0}.vh dt{color:var(--mu)}.vh dd{margin:0}
 .wn{list-style:none;margin:0;padding:0}.wn li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0}.wn li+li{border-top:1px solid var(--bd)}.wn .off b{text-decoration:line-through;font-weight:400;color:var(--mu)}.wn div{overflow-wrap:anywhere}
 #wnbox{position:fixed;inset:0;z-index:2100;background:rgba(3,8,20,.78);display:grid;place-items:center;padding:16px;overflow:auto}#wnbox .card{max-width:520px;width:100%;margin:0}
 #lc_f .lc{margin-top:18px}.st:not(.pt) .st-head{flex-wrap:wrap;row-gap:10px}.st:not(.pt) .st-tabs{order:3;flex:1 0 100%}.st:not(.pt) .st-r{margin-left:auto}
